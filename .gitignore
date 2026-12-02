@@ -1,0 +1,35 @@
+# 运行时与本地环境
+.env
+.env.local
+venv/
+.venv/
+node_modules/
+target/
+dist/
+build/
+coverage/
+.next/
+
+# 运行期数据与日志（不进仓库）
+data/
+logs/
+out/
+inbox/batch/*.xlsx
+*.log
+*.tmp
+
+# Python 缓存与工具缓存
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# round 元数据，不随项目发布
+score.json
+
+# 注意：qrcode.jpg 是 README 关注区块引用的图片，必须保留在仓库中
+
+# pytest 插件缓存
+.benchmarks/

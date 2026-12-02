@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "case_schema.json",
+  "title": "核心制度执行链核查 · 金标准案例结构",
+  "description": "tests/gold/gold_set.jsonl 每行一例，字段固定六项：case_id / input / expected_verdict / expected_basis / is_negative / source_ref。金标准只写「事实 + 人工结论」，不写条款号与规则编号，避免按答案反写规则。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "input",
+    "expected_verdict",
+    "expected_basis",
+    "is_negative",
+    "source_ref"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^GOLD-[0-9]{3}$",
+      "description": "案例编号，三位序号。"
+    },
+    "input": { "$ref": "#/$defs/input" },
+    "expected_verdict": { "$ref": "#/$defs/verdict" },
+    "expected_basis": {
+      "type": "string",
+      "minLength": 10,
+      "description": "人工结论的自然语言理由：写清依据的是哪条事实、命中哪种豁免、缺哪个字段。禁止出现条款号、文号与规则编号。"
+    },
+    "is_negative": {
+      "type": "boolean",
+      "description": "true 表示本例不应被判为违规（合法补记 / 急诊豁免 / 不适用范围 / 跨院转入 / 归位不确定或字段缺失），false 表示应被识别为违规。"
+    },
+    "source_ref": {
+      "type": "string",
+      "description": "标注来源，分号分隔的键值对：标注集 / 批次 / 标注人 / 案例族。案例族用于统计负样本构成。",
+      "pattern": "^标注集=v[0-9]+;批次=B[0-9]+;标注人=[^;]+;案例族=[^;]+$"
+    }
+  },
+  "$defs": {
+    "verdict": {
+      "type": "string",
+      "enum": ["违规", "不判违规", "合规", "拒判"],
+      "description": "人工结论四类。违规 = 制度未执行或超时，应产出断点；不判违规 = 命中豁免或补记，只标记不判；合规 = 核查通过，不应产出断点；拒判 = 关键字段缺失，应进待人工判定队列而不是判合规。"
+    },
+    "node_kind": {
+      "type": "string",
+      "enum": [
+        "preop_discussion",
+        "surgery_order",
+        "operation_record",
+        "informed_consent",
+        "consult_request",
+        "consult_note",
+        "progress_note",
+        "ward_round",
+        "critical_report",
+        "critical_recheck",
+        "critical_notify",
+        "critical_handle",
+        "handover",
+        "bedside_handover",
+        "rescue_record",
+        "death_discussion"
+      ],
+      "description": "制度节点（业务对象），与条款表的节点名一一对应。"
+    },
+    "time_field": {
+      "type": "string",
+      "enum": [
+        "doc_time",
+        "order_time",
+        "report_time",
+        "receive_time",
+        "handle_time",
+        "sign_time",
+        "notify_time",
+        "request_time",
+        "discussion_time"
+      ],
+      "description": "该事件时间字段的口径。判定依赖边时两侧口径不可比即为不可判。"
+    },
+    "signer_role": {
+      "type": "string",
+      "enum": [
+        "报告人",
+        "核对人",
+        "交班人",
+        "接班人",
+        "术者",
+        "主持人",
+        "医师"
+      ]
+    },
+    "missing_field": {
+      "type": "string",
+      "enum": [
+        "emergency_flag",
+        "consult_urgency",
+        "surgery_level",
+        "critical_notify_source",
+        "staff_level",
+        "calendar",
+        "placement_ambiguous",
+        "transfer_record",
+        "signature_source"
+      ],
+      "description": "本次数据中缺失、导致无法判定的字段或事件来源项。列出它的同时，对应的结构化字段不出现在 context 里。"
+    },
+    "signer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["staff_code", "role"],
+      "properties": {
+        "staff_code": { "type": "string", "minLength": 1 },
+        "role": { "$ref": "#/$defs/signer_role" }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "doc_id",
+        "node_kind",
+        "event_time",
+        "time_field",
+        "staff_code",
+        "template_code",
+        "title",
+        "amend_flag"
+      ],
+      "properties": {
+        "doc_id": { "type": "string", "minLength": 1 },
+        "node_kind": { "$ref": "#/$defs/node_kind" },
+        "event_time": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}$"
+        },
+        "time_field": { "$ref": "#/$defs/time_field" },
+        "staff_code": { "type": "string" },
+        "template_code": { "type": "string" },
+        "title": { "type": "string", "minLength": 1 },
+        "amend_flag": { "type": "boolean" },
+        "signers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/signer" }
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "dept_code": { "type": "string" },
+        "dept_name": { "type": "string" },
+        "emergency_flag": { "type": "boolean" },
+        "consult_urgency": { "type": "string", "enum": ["urgent", "ordinary"] },
+        "surgery_level": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "transfer_flag": { "type": "boolean" },
+        "staff_levels": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["chief", "senior", "attending", "resident"]
+          }
+        },
+        "is_working_day": { "type": "boolean" },
+        "in_date": { "type": "string" },
+        "rescue_start_time": { "type": "string" },
+        "death_time": { "type": "string" },
+        "missing_fields": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/missing_field" }
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scenario", "focus_node", "events", "context"],
+      "properties": {
+        "scenario": {
+          "type": "string",
+          "minLength": 20,
+          "description": "自然语言事实陈述：这一次住院发生了什么。禁止出现条款号与规则编号。"
+        },
+        "focus_node": {
+          "type": "string",
+          "enum": [
+            "术前讨论",
+            "会诊",
+            "会诊意见处置",
+            "查房",
+            "术者术后查房",
+            "危急值",
+            "交接班",
+            "床旁交班",
+            "抢救记录",
+            "死亡病例讨论"
+          ],
+          "description": "本次核查针对的制度环节（业务名，非条款号）。"
+        },
+        "events": {
+          "type": "array",
+          "minItems": 0,
+          "items": { "$ref": "#/$defs/event" },
+          "description": "本次核查涉及的事件。允许为空数组：例如当日全天无查房记录、或会诊完全在外院发起，这时「查不到记录」本身就是被核查的事实，须在 scenario 里写清。"
+        },
+        "context": { "$ref": "#/$defs/context" }
+      }
+    }
+  }
+}

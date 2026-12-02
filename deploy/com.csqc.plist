@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  核心制度执行链核查系统 —— launchd 常驻作业（macOS / 院内 Mac mini）
+
+  安装位置：~/Library/LaunchAgents/com.csqc.plist
+  部署步骤见 docs/deploy.md
+
+  launchd 没有 EnvironmentFile 这一说，凭据由启动包装脚本
+  deploy/run-csqc.sh 读同一个环境变量文件（/etc/csqc/csqc.env）后注入；
+  systemd 与 launchd 两套部署共用同一份环境变量文件。
+
+  加载：launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.csqc.plist
+  卸载：launchctl bootout gui/$(id -u)/com.csqc.service
+  看日志：tail -f /opt/csqc/logs/service.log
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.csqc.service</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/sh</string>
+        <string>/opt/csqc/deploy/run-csqc.sh</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/opt/csqc</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>CSQC_HOME</key>
+        <string>/opt/csqc</string>
+        <key>CSQC_ENV_FILE</key>
+        <string>/etc/csqc/csqc.env</string>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+        <key>PYTHONDONTWRITEBYTECODE</key>
+        <string>1</string>
+    </dict>
+
+    <!-- 开机自启；KeepAlive 只在异常退出时重启，正常 stop 不拉起。 -->
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/opt/csqc/logs/service.log</string>
+    <key>StandardErrorPath</key>
+    <string>/opt/csqc/logs/service.err.log</string>
+
+    <key>ProcessType</key>
+    <string>Background</string>
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+    <key>ExitTimeOut</key>
+    <integer>60</integer>
+</dict>
+</plist>

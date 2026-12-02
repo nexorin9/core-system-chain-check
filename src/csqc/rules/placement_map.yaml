@@ -1,0 +1,345 @@
+# 制度文书归位映射表 —— 质控科自己维护的那份「文书 → 制度环节」对照
+#
+# 这张表回答一个问题：**这份文书是哪一环制度上的文书？**
+# 归位不准，误报漏报都从这儿来，所以这张表由质控科自己维护，不用改代码。
+#
+# 依据：医疗质量安全核心制度要点（18 项全文）
+# 文号：国卫医发〔2018〕8 号
+# 原文：domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html
+# 核验：python cf_corpus.py --grep "核心制度"
+#
+# 三段结构：
+#   template_codes —— 院内文书模板码 → 制度节点（最可信，优先命中）
+#   section_titles —— 段落标题 / 文书类型名的对照线索（模板码缺的时候用）
+#   每个条目都带：rule_code（条款号）、priority（匹配优先级，小者优先）、
+#                  applicable_depts（适用科室范围）、basis_clause（依据条款）
+#
+# 两条纪律，改表前先看一眼 docs/placement.md：
+#   1. 线索命中多个节点时**不猜**，交候选集给人工挑（产品自动拒判）；
+#   2. 科室不在 applicable_depts 范围内时**剔除**该节点，剔除原因写进依据。
+
+version: "2026.12.01"
+
+basis:
+  title: 核心制度文书归位映射表
+  doc_number: 国卫医发〔2018〕8号
+  issuer: 国家卫生健康委
+  corpus_id: core_systems_18
+  source_file: domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html
+  note: >
+    本表只做「文书 → 制度节点」的归位，不写任何阈值与时限；
+    阈值与依赖关系在条款表 core_systems.yaml（版本索引）指向的当前版本文件里。两张表分开维护，改一张不影响另一张。
+
+# —— 模板码归位 ——
+# 模板码是院内文书系统的稳定标识，命中最可信。
+# 一条模板码只登记一个制度节点；同一个节点可以登记多个模板码。
+template_codes:
+  - template_code: PREOP_DISCUSS
+    node_kind: preop_discussion
+    rule_code: R1
+    basis_clause: 八、术前讨论制度 · 第 3 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: PREOP_DISCUSSION
+    node_kind: preop_discussion
+    rule_code: R1
+    basis_clause: 八、术前讨论制度 · 第 3 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: PREOP_DISCUSS_NOTE
+    node_kind: preop_discussion
+    rule_code: R1
+    basis_clause: 八、术前讨论制度 · 第 3 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: OPR_ORDER
+    node_kind: surgery_order
+    rule_code: R1
+    basis_clause: 八、术前讨论制度 · 第 3 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: SURGERY_ORDER
+    node_kind: surgery_order
+    rule_code: R1
+    basis_clause: 八、术前讨论制度 · 第 3 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: INFORMED_CONSENT
+    node_kind: informed_consent
+    rule_code: R3
+    basis_clause: 八、术前讨论制度 · 第 3 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: OPR_RECORD
+    node_kind: surgery_record
+    rule_code: R2
+    basis_clause: 八、术前讨论制度 · 第 1 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: SURGERY_RECORD
+    node_kind: surgery_record
+    rule_code: R2
+    basis_clause: 八、术前讨论制度 · 第 1 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: CONSULT_REQ
+    node_kind: consult_request
+    rule_code: R4
+    basis_clause: 三、会诊制度 · 第 2 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: CONSULT_REC
+    node_kind: consult_record
+    rule_code: R5
+    basis_clause: 三、会诊制度 · 第 2 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: CONSULT_OPINION
+    node_kind: consult_opinion_treatment
+    rule_code: R6
+    basis_clause: 三、会诊制度 · 第 4 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: WARD_ROUND
+    node_kind: ward_round
+    rule_code: R7
+    basis_clause: 二、三级查房制度 · 第 4 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: SURGEON_ROUND
+    node_kind: surgeon_ward_round
+    rule_code: R9
+    basis_clause: 二、三级查房制度 · 第 4 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: CRITICAL_REPORT
+    node_kind: critical_value_report
+    rule_code: R10
+    basis_clause: 十四、危急值报告制度 · 第 3 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: CRITICAL_VALUE_REPORT
+    node_kind: critical_value_report
+    rule_code: R10
+    basis_clause: 十四、危急值报告制度 · 第 3 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: CRITICAL_CHECK
+    node_kind: critical_value_check
+    rule_code: R11
+    basis_clause: 十四、危急值报告制度 · 第 5 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: CRITICAL_RECEIVE
+    node_kind: critical_value_receive
+    rule_code: R11
+    basis_clause: 十四、危急值报告制度 · 第 5 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: CRITICAL_NOTIFY
+    node_kind: critical_value_notify
+    rule_code: R11
+    basis_clause: 十四、危急值报告制度 · 第 5 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: CRITICAL_HANDLE
+    node_kind: critical_value_handle
+    rule_code: R11
+    basis_clause: 十四、危急值报告制度 · 第 5 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: HANDOVER
+    node_kind: handover_record
+    rule_code: R12
+    basis_clause: 五、值班和交接班制度 · 第 8 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: BEDSIDE_HANDOVER
+    node_kind: bedside_handover
+    rule_code: R13
+    basis_clause: 五、值班和交接班制度 · 第 6 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: RESCUE_EVENT
+    node_kind: rescue_event
+    rule_code: R14
+    basis_clause: 七、急危重患者抢救制度 · 第 4 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: RESCUE_REC
+    node_kind: rescue_record
+    rule_code: R14
+    basis_clause: 七、急危重患者抢救制度 · 第 4 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: DEATH_TIME
+    node_kind: death_time
+    rule_code: R15
+    basis_clause: 九、死亡病例讨论制度 · 第 1 条
+    priority: 10
+    applicable_depts: "*"
+  - template_code: DEATH_DISCUSSION
+    node_kind: death_case_discussion
+    rule_code: R15
+    basis_clause: 九、死亡病例讨论制度 · 第 1 条
+    priority: 10
+    applicable_depts: "*"
+
+# —— 段落标题 / 文书类型名对照 ——
+# 模板码缺的时候用这张表兜底。每个条目两种匹配方式：
+#   exact    —— 逐字相等（现场导出表里的类型名原样出现）
+#   contains —— 标题里含这个词（本地导出表常见的加后缀写法）
+# exact 命中的唯一性由结构校验保证（同一个词不能登记到两个节点）；
+# contains 命中多个节点时产品**不猜**，直接交候选集给人工挑。
+section_titles:
+  - node_kind: preop_discussion
+    rule_code: R1
+    basis_clause: 八、术前讨论制度 · 第 3 条
+    priority: 10
+    applicable_depts: "*"
+    exact: ["术前讨论记录", "术前讨论"]
+
+  - node_kind: surgery_order
+    rule_code: R1
+    basis_clause: 八、术前讨论制度 · 第 3 条
+    priority: 10
+    applicable_depts: "*"
+    exact: ["手术医嘱", "手术申请单"]
+
+  - node_kind: informed_consent
+    rule_code: R3
+    basis_clause: 八、术前讨论制度 · 第 3 条
+    priority: 10
+    applicable_depts: "*"
+    exact: ["手术知情同意书", "知情同意书"]
+
+  - node_kind: surgery_record
+    rule_code: R2
+    basis_clause: 八、术前讨论制度 · 第 1 条
+    priority: 10
+    applicable_depts: "*"
+    exact: ["手术记录", "术后手术记录"]
+
+  - node_kind: consult_request
+    rule_code: R4
+    basis_clause: 三、会诊制度 · 第 2 条
+    priority: 10
+    applicable_depts: "*"
+    exact: ["会诊申请", "会诊申请单", "会诊请求单"]
+
+  - node_kind: consult_record
+    rule_code: R5
+    basis_clause: 三、会诊制度 · 第 2 条
+    priority: 10
+    applicable_depts: "*"
+    exact: ["会诊记录", "会诊单"]
+
+  - node_kind: consult_opinion_treatment
+    rule_code: R6
+    basis_clause: 三、会诊制度 · 第 4 条
+    priority: 10
+    applicable_depts: "*"
+    exact: ["会诊意见处置记录", "会诊意见处置"]
+
+  - node_kind: progress_note
+    rule_code: R6
+    basis_clause: 三、会诊制度 · 第 4 条
+    priority: 10
+    applicable_depts: "*"
+    # 病程记录 ≠ 会诊意见处置记录：前者是每次查房都写的普通病程，后者要写明
+    # 「会诊意见怎么处置的」。标题只写「病程记录」时归到病程记录——
+    # 归位不准就会把「没写会诊意见处置」误判成「写了」。
+    exact: ["病程记录"]
+
+  - node_kind: ward_round
+    rule_code: R7
+    basis_clause: 二、三级查房制度 · 第 4 条
+    priority: 10
+    applicable_depts: "*"
+    exact: ["查房记录", "日常病程记录"]
+
+  - node_kind: surgeon_ward_round
+    rule_code: R9
+    basis_clause: 二、三级查房制度 · 第 4 条
+    priority: 10
+    applicable_depts: "*"
+    exact: ["术者查房记录", "术后病程记录"]
+
+  - node_kind: critical_value_report
+    rule_code: R10
+    basis_clause: 十四、危急值报告制度 · 第 3 条
+    priority: 10
+    applicable_depts: "*"
+    exact: ["危急值报告", "危急值报告单"]
+
+  - node_kind: critical_value_check
+    rule_code: R11
+    basis_clause: 十四、危急值报告制度 · 第 5 条
+    priority: 10
+    applicable_depts: "*"
+    exact: ["危急值复读与核对记录", "危急值核对签字记录", "危急值核对单", "危急值复查记录", "危急值复读记录"]
+
+  - node_kind: critical_value_receive
+    rule_code: R11
+    basis_clause: 十四、危急值报告制度 · 第 5 条
+    priority: 10
+    applicable_depts: "*"
+    exact: ["危急值接收记录"]
+
+  - node_kind: critical_value_notify
+    rule_code: R11
+    basis_clause: 十四、危急值报告制度 · 第 5 条
+    priority: 10
+    applicable_depts: "*"
+    exact: ["危急值通知医师记录", "危急值通知记录", "危急值传达记录"]
+
+  - node_kind: critical_value_handle
+    rule_code: R11
+    basis_clause: 十四、危急值报告制度 · 第 5 条
+    priority: 10
+    applicable_depts: "*"
+    exact: ["危急值处置记录"]
+
+  - node_kind: handover_record
+    rule_code: R12
+    basis_clause: 五、值班和交接班制度 · 第 8 条
+    priority: 10
+    applicable_depts: "*"
+    exact: ["交接班记录", "值班交接班记录"]
+
+  - node_kind: bedside_handover
+    rule_code: R13
+    basis_clause: 五、值班和交接班制度 · 第 6 条
+    priority: 10
+    applicable_depts: "*"
+    exact: ["床旁交班记录"]
+    # contains 比 exact 更宽：现场导出表里写「床旁交班」不带「记录」二字。
+    contains: ["床旁交班"]
+
+  - node_kind: rescue_event
+    rule_code: R14
+    basis_clause: 七、急危重患者抢救制度 · 第 4 条
+    priority: 10
+    applicable_depts: "*"
+    exact: ["抢救事件记录", "抢救事件", "抢救开始记录"]
+
+  - node_kind: rescue_record
+    rule_code: R14
+    basis_clause: 七、急危重患者抢救制度 · 第 4 条
+    priority: 10
+    applicable_depts: "*"
+    exact: ["抢救记录", "抢救记录单"]
+
+  - node_kind: death_time
+    rule_code: R15
+    basis_clause: 九、死亡病例讨论制度 · 第 1 条
+    priority: 10
+    applicable_depts: "*"
+    exact: ["死亡时间记录", "死亡记录", "死亡时间登记"]
+
+  - node_kind: death_case_discussion
+    rule_code: R15
+    basis_clause: 九、死亡病例讨论制度 · 第 1 条
+    priority: 10
+    applicable_depts: "*"
+    exact: ["死亡病例讨论记录", "死亡病例讨论"]

@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>核心制度执行链核查系统</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<!--
+  主屏视觉骨架（界面阶段：只搭容器与状态，不接业务数据）。
+
+  三栏结构：左侧住院列表 / 中间断点墙（主角） / 右侧证据抽屉。
+  状态切换：默认骨架态 loading；用 ?state=ready|empty|error 可切到其余三态，
+  便于人工核对七态齐备（默认 / 悬停 / 按下 / 焦点可见 / 禁用 / 加载 / 空与错）。
+-->
+<body data-state="loading" data-drawer="closed">
+
+  <!-- 图标：Lucide（MIT）图形，以 symbol 内联，便于 currentColor 继承与院内网离线使用 -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-shield-check" viewBox="0 0 24 24">
+      <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>
+      <path d="m9 12 2 2 4-4"/>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/>
+      <path d="M12 9v4"/>
+      <path d="M12 17h.01"/>
+    </symbol>
+    <symbol id="i-help" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="m9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+      <path d="M12 17h.01"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="8"/>
+      <path d="m21 21-4.3-4.3"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="M18 6 6 18"/>
+      <path d="m6 6 12 12"/>
+    </symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24">
+      <path d="m15 18-6-6 6-6"/>
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6"/>
+    </symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24">
+      <path d="m6 9 6 6 6-6"/>
+    </symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24">
+      <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+      <path d="M21 3v5h-5"/>
+      <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/>
+      <path d="M8 16H3v5"/>
+    </symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24">
+      <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/>
+      <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
+    </symbol>
+    <symbol id="i-file-text" viewBox="0 0 24 24">
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/>
+      <path d="M14 2v4a2 2 0 0 0 2 2h4"/>
+      <path d="M16 13H8"/>
+      <path d="M16 17H8"/>
+      <path d="M10 9H8"/>
+    </symbol>
+    <symbol id="i-plug-off" viewBox="0 0 24 24">
+      <path d="M12 22v-5"/>
+      <path d="M9 8V2"/>
+      <path d="M15 8V2"/>
+      <path d="M18 8v5a4 4 0 0 1-.8 2.4"/>
+      <path d="M6 8v5a4 4 0 0 0 1.2 2.8"/>
+      <path d="M2 2l20 20"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/>
+      <polyline points="12 6 12 12 16 14"/>
+    </symbol>
+    <symbol id="i-external-link" viewBox="0 0 24 24">
+      <path d="M15 3h6v6"/>
+      <path d="M10 14 21 3"/>
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+    </symbol>
+    <symbol id="i-clipboard-check" viewBox="0 0 24 24">
+      <rect width="8" height="4" x="8" y="2" rx="1" ry="1"/>
+      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+      <path d="m9 14 2 2 4-4"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="4"/>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+      <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+    </symbol>
+    <symbol id="i-arrow-down-left" viewBox="0 0 24 24">
+      <path d="M17 7 7 17"/>
+      <path d="M17 17H7V7"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="M20 6 9 17l-5-5"/>
+    </symbol>
+    <symbol id="i-circle-dot" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/>
+      <circle cx="12" cy="12" r="1"/>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <path d="M18 20a6 6 0 0 0-12 0"/>
+      <circle cx="12" cy="10" r="4"/>
+    </symbol>
+    <symbol id="i-list-checks" viewBox="0 0 24 24">
+      <path d="m3 17 2 2 4-4"/>
+      <path d="m3 7 2 2 4-4"/>
+      <path d="M13 6h8"/>
+      <path d="M13 12h8"/>
+      <path d="M13 18h8"/>
+    </symbol>
+    <symbol id="i-git-branch" viewBox="0 0 24 24">
+      <line x1="6" x2="6" y1="3" y2="15"/>
+      <circle cx="18" cy="6" r="3"/>
+      <circle cx="6" cy="18" r="3"/>
+      <path d="M18 9a9 9 0 0 1-9 9"/>
+    </symbol>
+    <symbol id="i-zoom-in" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="8"/>
+      <path d="m21 21-4.3-4.3"/>
+      <path d="M11 8v6"/>
+      <path d="M8 11h6"/>
+    </symbol>
+    <symbol id="i-zoom-out" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="8"/>
+      <path d="m21 21-4.3-4.3"/>
+      <path d="M8 11h6"/>
+    </symbol>
+    <symbol id="i-maximize" viewBox="0 0 24 24">
+      <polyline points="15 3 21 3 21 9"/>
+      <polyline points="9 21 3 21 3 15"/>
+      <line x1="21" x2="14" y1="3" y2="10"/>
+      <line x1="3" x2="10" y1="21" y2="14"/>
+    </symbol>
+    <symbol id="i-send" viewBox="0 0 24 24">
+      <path d="m22 2-7 20-4-9-9-4Z"/>
+      <path d="M22 2 11 13"/>
+    </symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="m4.9 4.9 14.2 14.2"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#wall">跳到断点墙</a>
+
+  <!-- 页头：批次选择 + 运行摘要条 -->
+  <header class="topbar">
+    <div class="topbar__brand">
+      <svg class="icon icon--lg" aria-hidden="true"><use href="#i-shield-check"/></svg>
+      <span class="topbar__name">核心制度执行链核查</span>
+    </div>
+
+    <div class="topbar__batch">
+      <label class="field field--inline" for="batch-select">
+        <span class="field__label">核查批次</span>
+        <select class="control" id="batch-select">
+          <option value="">请选择批次</option>
+        </select>
+      </label>
+      <span class="tag tag--info" data-role="clause-version">条款表 —</span>
+    </div>
+
+    <div class="topbar__right">
+      <span class="stream-status" data-role="stream-status" data-state="idle">
+        <svg class="icon" aria-hidden="true"><use href="#i-circle-dot"/></svg>
+        <span data-role="stream-status-text">未连接</span>
+      </span>
+      <span class="tag tag--plain" data-role="batch-state">等待批次</span>
+      <span class="tag tag--plain">
+        <svg class="icon" aria-hidden="true"><use href="#i-user"/></svg>
+        质控岗
+      </span>
+    </div>
+  </header>
+
+  <!-- 运行摘要条：当前批次、数据源是否可用、断点与待判定数量 -->
+  <div class="summary" role="status" aria-live="polite">
+    <div class="summary__metrics">
+      <div class="metric metric--text">
+        <span class="metric__label">核查批次</span>
+        <span class="metric__value" data-role="batch-summary">等待批次</span>
+      </div>
+      <div class="metric">
+        <span class="metric__label">本批住院</span>
+        <span class="metric__value num" data-role="metric-visits">3</span>
+      </div>
+      <div class="metric">
+        <span class="metric__label">断点</span>
+        <span class="metric__value num metric__value--danger" data-role="metric-breakpoints">2</span>
+      </div>
+      <div class="metric">
+        <span class="metric__label">待人工判定</span>
+        <span class="metric__value num metric__value--undecided" data-role="metric-pending">1</span>
+      </div>
+      <div class="metric">
+        <span class="metric__label">已开整改单</span>
+        <span class="metric__value num" data-role="metric-issued">0</span>
+      </div>
+      <div class="metric">
+        <span class="metric__label">待重发</span>
+        <span class="metric__value num" data-role="metric-resends">0</span>
+      </div>
+      <div class="metric">
+        <span class="metric__label">本批耗时</span>
+        <span class="metric__value num" data-role="metric-duration">—</span>
+      </div>
+      <div class="metric">
+        <span class="metric__label">内存占用</span>
+        <span class="metric__value num" data-role="metric-memory">—</span>
+      </div>
+    </div>
+    <p class="summary__source summary__source--ok" data-role="summary-source-ok">
+      <svg class="icon" aria-hidden="true"><use href="#i-clipboard-check"/></svg>
+      <span data-role="summary-source-ok-text">数据源正常：批次文件已投递 · HIS 只读视图最后成功 09:31</span>
+    </p>
+    <p class="summary__source summary__source--stale" data-role="summary-source-stale">
+      <svg class="icon" aria-hidden="true"><use href="#i-plug-off"/></svg>
+      <span data-role="summary-source-stale-text">HIS 只读视图自 14:32 起不可用，已按最后快照显示</span>
+    </p>
+    <!-- 数据源健康行：每个源一个状态点，给出「上次成功时间」；右侧是日志落点 -->
+    <div class="summary__sources">
+      <span class="summary__sources-label">数据源</span>
+      <ul class="source-list" data-role="summary-source-list">
+        <li class="source-chip source-chip--ok">
+          <span class="source-chip__dot" aria-hidden="true"></span>
+          <span class="source-chip__name">批次文件投递</span>
+          <span class="source-chip__time num">最后成功 09:31</span>
+        </li>
+      </ul>
+      <p class="summary__log" data-role="summary-log">
+        <svg class="icon" aria-hidden="true"><use href="#i-list-checks"/></svg>
+        <span data-role="summary-log-text">运行日志：logs/csqc.log</span>
+      </p>
+    </div>
+  </div>
+
+  <main class="layout">
+    <!-- 左栏：住院列表 -->
+    <aside class="panel panel--visits" data-region-state="loading" aria-labelledby="visits-title">
+      <div class="panel__head">
+        <h2 class="panel__title" id="visits-title">
+          <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>
+          住院列表
+        </h2>
+        <span class="panel__count num">3</span>
+      </div>
+
+      <div class="search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input class="control control--search" type="search" id="visit-search"
+               placeholder="按住院号或科室筛选" aria-label="按住院号或科室筛选">
+      </div>
+
+      <!-- 有数据 -->
+      <div class="region region--ready">
+        <ul class="visit-list">
+          <li class="visit-item is-selected">
+            <span class="visit-item__no num">123456</span>
+            <span class="visit-item__dept">普外科</span>
+            <span class="visit-item__badge badge--danger num">2</span>
+          </li>
+          <li class="visit-item">
+            <span class="visit-item__no num">567004</span>
+            <span class="visit-item__dept">骨科</span>
+            <span class="visit-item__badge badge--danger num">1</span>
+          </li>
+          <li class="visit-item">
+            <span class="visit-item__no num">891234</span>
+            <span class="visit-item__dept">心内科</span>
+            <span class="visit-item__badge badge--undecided num">1</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 加载态 -->
+      <div class="region region--loading">
+        <ul class="visit-list">
+          <li class="visit-item skeleton-row"><span class="skeleton skeleton--line"></span></li>
+          <li class="visit-item skeleton-row"><span class="skeleton skeleton--line"></span></li>
+          <li class="visit-item skeleton-row"><span class="skeleton skeleton--line"></span></li>
+        </ul>
+        <p class="region__hint" data-role="visits-loading-hint">正在取住院清单，本批 — 份</p>
+      </div>
+
+      <!-- 空态 -->
+      <div class="region region--empty">
+        <div class="state">
+          <svg class="icon icon--lg state__icon" aria-hidden="true"><use href="#i-inbox"/></svg>
+          <p class="state__title">还没有待核查批次</p>
+          <p class="state__desc">把批次清单放进 <code>inbox/batch/</code>，系统会自动开始核查。</p>
+          <button class="btn btn--ghost" type="button" data-role="visits-retry">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+            重新读一次批次
+          </button>
+        </div>
+      </div>
+
+      <!-- 错态 -->
+      <div class="region region--error">
+        <div class="state state--danger">
+          <svg class="icon icon--lg state__icon" aria-hidden="true"><use href="#i-plug-off"/></svg>
+          <p class="state__title">批次清单读不到</p>
+          <p class="state__desc" data-role="visits-error-desc">投递目录不可读或列名改动，请让信息科核对 <code>inbox/batch/</code> 下的表头。</p>
+          <button class="btn btn--ghost" type="button" data-role="visits-retry">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+            重试读取
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 中栏：断点墙（主屏主角） -->
+    <section class="panel panel--wall" id="wall" data-region-state="loading" aria-labelledby="wall-title">
+      <div class="wall__head">
+        <div class="wall__intro">
+          <h2 class="panel__title panel__title--lg" id="wall-title">
+            <svg class="icon" aria-hidden="true"><use href="#i-list-checks"/></svg>
+            断点墙
+          </h2>
+          <p class="panel__desc">每条断点带条款号与证据文书，逐条确认后才生成整改单。</p>
+        </div>
+        <div class="wall__actions">
+          <button class="btn btn--ghost" type="button" data-role="chain-open" disabled
+                  data-visit-no="">
+            <svg class="icon" aria-hidden="true"><use href="#i-git-branch"/></svg>
+            制度链图
+          </button>
+          <button class="btn btn--ghost" type="button" disabled data-role="bulk-confirm">
+            批量确认（未选中）
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar" data-role="wall-toolbar">
+        <label class="field" for="kw">
+          <span class="field__label">关键词</span>
+          <input class="control" type="search" id="kw" placeholder="住院号 / 文书号">
+        </label>
+        <label class="field" for="dept">
+          <span class="field__label">抽查科室</span>
+          <select class="control" id="dept">
+            <option value="">全部科室</option>
+          </select>
+        </label>
+        <label class="field" for="rule">
+          <span class="field__label">制度条款</span>
+          <select class="control" id="rule">
+            <option value="">全部条款</option>
+          </select>
+        </label>
+        <label class="field" for="state-filter">
+          <span class="field__label">断点状态</span>
+          <select class="control" id="state-filter">
+            <option value="">全部状态</option>
+            <option value="detected">待确认</option>
+            <option value="confirmed">已确认</option>
+            <option value="issued">已开单</option>
+            <option value="rectifying">整改中</option>
+            <option value="closed">已关闭</option>
+            <option value="rejected">已驳回</option>
+          </select>
+        </label>
+        <label class="field" for="time-from">
+          <span class="field__label">时间起</span>
+          <input class="control" type="date" id="time-from">
+        </label>
+        <label class="field" for="time-to">
+          <span class="field__label">时间止</span>
+          <input class="control" type="date" id="time-to">
+        </label>
+        <label class="field" for="wall-sort">
+          <span class="field__label">排序</span>
+          <select class="control" id="wall-sort">
+            <option value="priority">缺环、倒挂优先</option>
+            <option value="time">按事件时间</option>
+            <option value="visit">按住院号</option>
+          </select>
+        </label>
+        <button class="btn btn--ghost" type="button" data-role="wall-reset">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+          重置筛选
+        </button>
+      </div>
+
+      <!-- 当前生效的筛选条件：一行摆出来，筛多了不至于忘了自己筛了什么 -->
+      <p class="filters-active" data-role="filters-active" hidden></p>
+
+      <!-- 批量确认回执：成功与失败分开列，失败项给出原因，不吞掉 -->
+      <div class="bulk-result" data-role="bulk-result" hidden>
+        <p class="bulk-result__head">
+          <svg class="icon" aria-hidden="true"><use href="#i-clipboard-check"/></svg>
+          <span data-role="bulk-result-text">批量确认完成</span>
+        </p>
+        <ul class="bulk-result__list" data-role="bulk-result-list"></ul>
+      </div>
+
+      <!-- 批量操作条：勾选后出现（勾选动作是破坏性动作，先问一句再落状态） -->
+      <div class="bulk-bar" data-role="bulk-bar" hidden>
+        <p class="bulk-bar__text">
+          已选 <span class="num" data-role="bulk-selected-count">0</span> 条断点
+        </p>
+        <div class="bulk-bar__actions">
+          <button class="btn btn--ghost btn--sm" type="button" data-role="bulk-clear">清除选择</button>
+          <button class="btn btn--ghost btn--sm" type="button" data-role="bulk-reject">批量驳回</button>
+          <button class="btn btn--ghost btn--sm" type="button" data-role="bulk-issue">批量开整改单</button>
+        </div>
+      </div>
+
+      <!-- 有数据：断点清单 -->
+      <div class="region region--ready">
+        <div class="table-wrap">
+          <table class="table" id="wall-table">
+            <caption class="table__caption">
+              本批断点清单：点一行看依据，逐条勾选后确认
+              <span class="num" data-role="wall-count">—</span>
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col" class="col-check">
+                  <label class="check">
+                    <input class="check__input" type="checkbox" id="check-all">
+                    <span class="check__label sr-only">全选本页断点</span>
+                  </label>
+                </th>
+                <th scope="col" class="num">住院号</th>
+                <th scope="col">抽查科室</th>
+                <th scope="col">制度节点</th>
+                <th scope="col">条款号</th>
+                <th scope="col">判定</th>
+                <th scope="col">证据文书</th>
+                <th scope="col" class="num">时间戳</th>
+                <th scope="col">状态</th>
+              </tr>
+            </thead>
+            <tbody id="wall-rows">
+              <tr class="row is-selected">
+                <td class="col-check">
+                  <label class="check">
+                    <input class="check__input" type="checkbox" checked>
+                    <span class="check__label sr-only">选择断点 123456 / DOC-0001</span>
+                  </label>
+                </td>
+                <td class="num">123456</td>
+                <td>普外科</td>
+                <td>术前讨论记录</td>
+                <td><span class="clause">术前讨论 · 第 3 条</span></td>
+                <td>
+                  <span class="verdict verdict--danger">
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-down-left"/></svg>
+                    时间倒挂
+                  </span>
+                </td>
+                <td><span class="doc-no">DOC-0001</span></td>
+                <td class="num">2026-11-28 09:30</td>
+                <td><span class="tag tag--warning">待确认</span></td>
+              </tr>
+              <tr class="row">
+                <td class="col-check">
+                  <label class="check">
+                    <input class="check__input" type="checkbox">
+                    <span class="check__label sr-only">选择断点 567004 / DOC-0005</span>
+                  </label>
+                </td>
+                <td class="num">567004</td>
+                <td>骨科</td>
+                <td>术前讨论记录</td>
+                <td><span class="clause">术前讨论 · 第 3 条</span></td>
+                <td>
+                  <span class="verdict verdict--danger">
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-down-left"/></svg>
+                    时间倒挂
+                  </span>
+                </td>
+                <td><span class="doc-no">DOC-0005</span></td>
+                <td class="num">2026-11-23 20:00</td>
+                <td><span class="tag tag--warning">待确认</span></td>
+              </tr>
+              <tr class="row row--undecided">
+                <td class="col-check">
+                  <label class="check">
+                    <input class="check__input" type="checkbox">
+                    <span class="check__label sr-only">选择断点 891234</span>
+                  </label>
+                </td>
+                <td class="num">891234</td>
+                <td>心内科</td>
+                <td>会诊记录</td>
+                <td><span class="clause">会诊 · 第 3 条</span></td>
+                <td>
+                  <span class="verdict verdict--undecided">
+                    <svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>
+                    待人工判定
+                  </span>
+                </td>
+                <td><span class="doc-no doc-no--none">—</span></td>
+                <td class="num">—</td>
+                <td><span class="tag tag--undecided">缺字段</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pager">
+          <span class="pager__info">共 <span class="num" data-role="pager-total">3</span> 条 · 每页 <span class="num" data-role="pager-size">50</span> 条 · 第 <span class="num" data-role="pager-page">1</span> / <span class="num" data-role="pager-pages">1</span> 页</span>
+          <div class="pager__controls">
+            <label class="field field--inline" for="page-size">
+              <span class="field__label">每页</span>
+              <select class="control control--sm" id="page-size">
+                <option value="50">50 条</option>
+                <option value="100">100 条</option>
+                <option value="200" selected>200 条</option>
+              </select>
+            </label>
+            <button class="btn btn--ghost btn--icon" type="button" disabled aria-label="上一页" data-role="pager-prev">
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+            </button>
+            <button class="btn btn--ghost btn--icon" type="button" disabled aria-label="下一页" data-role="pager-next">
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 加载态 -->
+      <div class="region region--loading">
+        <div class="table-wrap">
+          <table class="table table--skeleton">
+            <thead>
+              <tr>
+                <th scope="col" class="col-check"></th>
+                <th scope="col" class="num">住院号</th>
+                <th scope="col">制度节点</th>
+                <th scope="col">条款号</th>
+                <th scope="col">判定</th>
+                <th scope="col">证据文书</th>
+                <th scope="col">时间戳</th>
+                <th scope="col">状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-check"><span class="skeleton skeleton--box"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td></tr>
+              <tr><td class="col-check"><span class="skeleton skeleton--box"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td></tr>
+              <tr><td class="col-check"><span class="skeleton skeleton--box"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td></tr>
+              <tr><td class="col-check"><span class="skeleton skeleton--box"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td></tr>
+              <tr><td class="col-check"><span class="skeleton skeleton--box"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td><td><span class="skeleton skeleton--line"></span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="region__hint" data-role="wall-loading-hint">正在核查第 — / — 份住院，本批共 — 份</p>
+      </div>
+
+      <!-- 空态：本批没断点 与 筛选没结果，两种空说两句话 -->
+      <div class="region region--empty">
+        <div class="state">
+          <svg class="icon icon--lg state__icon" aria-hidden="true"><use href="#i-shield-check"/></svg>
+          <p class="state__title" data-role="wall-empty-title">本批没有发现断点</p>
+          <p class="state__desc" data-role="wall-empty-desc">这批住院的制度链都走完了，没查出断点。</p>
+          <div class="state__actions">
+            <button class="btn btn--ghost" type="button" data-role="wall-empty-clear" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg>
+              清除筛选再看一遍
+            </button>
+            <button class="btn btn--ghost" type="button" data-role="wall-empty-next">
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+              看下一批
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 错态 -->
+      <div class="region region--error">
+        <div class="state state--danger">
+          <svg class="icon icon--lg state__icon" aria-hidden="true"><use href="#i-plug-off"/></svg>
+          <p class="state__title">HIS 只读视图自 14:32 起不可用</p>
+          <p class="state__desc" data-role="wall-error-desc">已按最后快照显示，数据恢复后会自动补齐，期间判定不自动开单。</p>
+          <button class="btn btn--ghost" type="button" data-role="wall-retry">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+            重新拉取
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右栏：证据抽屉位 -->
+    <aside class="panel panel--drawer" data-region-state="loading" aria-labelledby="drawer-title">
+      <div class="panel__head">
+        <h2 class="panel__title" id="drawer-title">
+          <svg class="icon" aria-hidden="true"><use href="#i-clipboard-check"/></svg>
+          证据与依据
+        </h2>
+        <button class="btn btn--ghost btn--icon" type="button" aria-label="关闭证据抽屉" data-role="drawer-close">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+
+      <!-- 有数据 -->
+      <div class="region region--ready">
+        <dl class="kv" data-role="drawer-kv">
+          <dt>住院号</dt>
+          <dd class="num" data-field="visit_no">123456</dd>
+          <dt>制度节点</dt>
+          <dd data-field="node_label">术前讨论记录</dd>
+          <dt>判定</dt>
+          <dd data-field="verdict">
+            <span class="verdict verdict--danger">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-down-left"/></svg>
+              时间倒挂
+            </span>
+          </dd>
+          <dt>条款号</dt>
+          <dd><span class="clause" data-field="rule_clause">术前讨论 · 第 3 条</span></dd>
+          <dt>条款表版本</dt>
+          <dd class="num" data-field="clause_version">2026.12.01</dd>
+          <dt>当前状态</dt>
+          <dd data-field="state"><span class="tag tag--warning">待确认</span></dd>
+        </dl>
+
+        <h3 class="drawer__sub">条款依据原文</h3>
+        <p class="drawer__quote" data-role="drawer-quote">术前讨论完成后，方可开具手术医嘱，签署手术知情同意书。</p>
+        <p class="drawer__basis" data-role="drawer-basis">依据：医疗质量安全核心制度要点（18 项全文）（国卫医发〔2018〕8号）</p>
+
+        <h3 class="drawer__sub">采信文书</h3>
+        <ul class="doc-list" data-role="drawer-adopted">
+          <li>
+            <span class="doc-no">DOC-0001</span>
+            <span class="doc-list__meta">
+              <svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>
+              <span class="num">2026-11-28 09:30</span>
+            </span>
+            <a class="link" href="#wall">
+              点回原文行
+              <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg>
+            </a>
+          </li>
+        </ul>
+
+        <h3 class="drawer__sub">未采信的文书<span class="drawer__count num" data-role="drawer-dropped-count">0</span></h3>
+        <ul class="doc-list doc-list--dropped" data-role="drawer-dropped"></ul>
+
+        <h3 class="drawer__sub">判定说明</h3>
+        <p class="drawer__note" data-role="drawer-note">术前讨论记录时间晚于手术医嘱开立时间，属时序倒挂。</p>
+
+        <p class="drawer__receipt" data-role="drawer-receipt" hidden></p>
+
+        <div class="field">
+          <label class="field__label" for="remark">人工确认备注</label>
+          <textarea class="control control--area" id="remark" rows="3"
+                    placeholder="驳回必填理由；确认时可选填"></textarea>
+          <p class="field__error" id="remark-error" hidden>驳回必须写清理由，质控科才收得下这张单</p>
+        </div>
+
+        <div class="drawer__actions">
+          <button class="btn btn--ghost" type="button" data-role="reject">
+            <svg class="icon" aria-hidden="true"><use href="#i-ban"/></svg>
+            驳回
+          </button>
+          <button class="btn btn--ghost" type="button" data-role="issue">
+            <svg class="icon" aria-hidden="true"><use href="#i-send"/></svg>
+            开整改单
+          </button>
+          <button class="btn btn--primary" type="button" data-role="confirm">
+            <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+            确认这条断点
+          </button>
+        </div>
+      </div>
+
+      <!-- 空态 -->
+      <div class="region region--empty">
+        <div class="state">
+          <svg class="icon icon--lg state__icon" aria-hidden="true"><use href="#i-list-checks"/></svg>
+          <p class="state__title">还没选中断点</p>
+          <p class="state__desc">在断点墙里点一行，这里显示条款依据与采信文书。</p>
+        </div>
+      </div>
+
+      <!-- 加载态 -->
+      <div class="region region--loading">
+        <div class="skeleton-stack">
+          <span class="skeleton skeleton--line"></span>
+          <span class="skeleton skeleton--line"></span>
+          <span class="skeleton skeleton--line"></span>
+          <span class="skeleton skeleton--line skeleton--short"></span>
+        </div>
+      </div>
+
+      <!-- 错态 -->
+      <div class="region region--error">
+        <div class="state state--danger">
+          <svg class="icon icon--lg state__icon" aria-hidden="true"><use href="#i-plug-off"/></svg>
+          <p class="state__title">证据读不出来</p>
+          <p class="state__desc" data-role="drawer-error-desc">文书原文取不到，请让信息科核对只读视图连接。</p>
+          <button class="btn btn--ghost" type="button" data-role="drawer-retry">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+            重新取回依据
+          </button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- 制度链自绘 SVG（全屏浮层）：一次住院的制度执行链按时序轴摊开 -->
+  <section class="panel panel--chain" id="chain" data-region-state="loading"
+           aria-labelledby="chain-title" hidden>
+    <div class="chain__head">
+      <div class="chain__intro">
+        <h2 class="panel__title panel__title--lg" id="chain-title">
+          <svg class="icon" aria-hidden="true"><use href="#i-git-branch"/></svg>
+          制度执行链
+        </h2>
+        <p class="panel__desc" data-role="chain-desc">选一次住院，看它的制度执行链断在哪一环。</p>
+      </div>
+      <div class="chain__actions">
+        <span class="chain__legend">
+          <span class="chain__legend-item">
+            <span class="chain__swatch chain__swatch--happened"></span>已发生
+          </span>
+          <span class="chain__legend-item">
+            <span class="chain__swatch chain__swatch--inverted"></span>倒挂
+          </span>
+          <span class="chain__legend-item">
+            <span class="chain__swatch chain__swatch--missing"></span>未发生
+          </span>
+          <span class="chain__legend-item">
+            <span class="chain__swatch chain__swatch--amended"></span>补记
+          </span>
+        </span>
+        <span class="chain__zoom num" data-role="chain-zoom">缩放 100%</span>
+        <button class="btn btn--ghost btn--icon" type="button" data-role="chain-zoom-out"
+                aria-label="缩小">
+          <svg class="icon" aria-hidden="true"><use href="#i-zoom-out"/></svg>
+        </button>
+        <button class="btn btn--ghost btn--icon" type="button" data-role="chain-zoom-in"
+                aria-label="放大">
+          <svg class="icon" aria-hidden="true"><use href="#i-zoom-in"/></svg>
+        </button>
+        <button class="btn btn--ghost btn--icon" type="button" data-role="chain-reset"
+                aria-label="适应窗口">
+          <svg class="icon" aria-hidden="true"><use href="#i-maximize"/></svg>
+        </button>
+        <button class="btn btn--ghost" type="button" data-role="chain-close">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+          关闭
+        </button>
+      </div>
+    </div>
+
+    <div class="region region--ready">
+      <div class="chain__canvas">
+        <svg class="chain__svg" id="chain-svg" role="img" aria-label="制度执行链图"></svg>
+      </div>
+      <p class="chain__focus" data-role="chain-focus">点一个节点看它的上下游证据链。</p>
+    </div>
+
+    <div class="region region--loading">
+      <p class="region__hint">正在取回制度执行链……</p>
+    </div>
+
+    <div class="region region--empty">
+      <div class="state">
+        <svg class="icon icon--lg state__icon" aria-hidden="true"><use href="#i-inbox"/></svg>
+        <p class="state__title">这次住院还没有制度事件</p>
+        <p class="state__desc">把批次清单放进 <code>inbox/batch/</code>，或等只读视图同步到文书后重看。</p>
+        <button class="btn btn--ghost" type="button" data-role="chain-retry">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+          重新取回制度链
+        </button>
+      </div>
+    </div>
+
+    <div class="region region--error">
+      <div class="state state--danger">
+        <svg class="icon icon--lg state__icon" aria-hidden="true"><use href="#i-plug-off"/></svg>
+        <p class="state__title">制度执行链读不出来</p>
+        <p class="state__desc" data-role="chain-error-desc">制度链接口取不到，请让信息科核对只读视图连接与批次投递目录。</p>
+        <button class="btn btn--ghost" type="button" data-role="chain-retry">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+          重新取回制度链
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 操作反馈：写动作的 toast（成功一条、失败一条都不吞） -->
+  <div class="toast-stack" data-role="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- 二次确认：批量确认会改业务状态，动手前先问一句 -->
+  <div class="modal" data-role="modal" hidden>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+         data-role="modal-panel">
+      <h3 class="modal__title" id="modal-title" data-role="modal-title">批量确认</h3>
+      <p class="modal__desc" data-role="modal-desc"></p>
+      <!-- 驳回要写理由：理由框按需出现，理由为空时「确认」点不动 -->
+      <div class="modal__reason" data-role="modal-reason" hidden>
+        <label class="field__label" for="modal-reason-input">驳回理由（必填）</label>
+        <textarea class="control control--area" id="modal-reason-input" rows="3"
+                  data-role="modal-reason-input"
+                  placeholder="例如：本批为跨院转入，制度条款不适用"></textarea>
+        <p class="field__error" data-role="modal-reason-error" hidden>
+          驳回必须写清理由，质控科才收得下这张单
+        </p>
+      </div>
+      <div class="modal__actions">
+        <button class="btn btn--ghost" type="button" data-role="modal-cancel">取消</button>
+        <button class="btn btn--primary" type="button" data-role="modal-ok">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="chain.js" defer></script>
+  <script src="stream.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

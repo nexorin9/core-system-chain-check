@@ -1,0 +1,1886 @@
+/* ============================================================
+ * 核心制度执行链核查系统 · 主屏视觉骨架样式
+ *
+ * 纪律：
+ *   1. 除 0、1px、100% 外不出现裸值——颜色 / 字号 / 间距 / 圆角 / 阴影 / 时长
+ *      一律取 design-system/default/tokens.css 的令牌；
+ *   2. 字号用 rem 派生（calc(var(--text-*) / 16 * 1rem)），尊重浏览器字号偏好；
+ *   3. 一屏一个主角：断点墙是主角，住院列表与证据抽屉降一级；
+ *   4. 七态齐备：默认 / 悬停 / 按下 / 焦点可见 / 禁用 / 加载 / 空与错。
+ *
+ * 硬约束：uis/UI_BASELINE.md · docs/DESIGN.md
+ * ============================================================ */
+
+/* ---------- 基础 ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg-page);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: calc(var(--text-base) / 16 * 1rem);
+  line-height: var(--text-line-normal);
+}
+
+h1, h2, h3, p, ul, ol, dl, dd, figure {
+  margin: 0;
+}
+
+ul, ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--color-info);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  background: var(--color-bg-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-1);
+}
+
+/* 数字等宽对齐：计数、时间戳、住院号、条款编号 */
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* 屏幕阅读器专用文本 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 跳转链接：键盘用户第一个可聚焦元素 */
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: var(--space-2);
+  z-index: var(--layer-overlay);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  /* 位移用 transform，不动 top（uis/UI_BASELINE.md：禁止动 top/left） */
+  transform: translateY(calc(var(--space-4) * -6));
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* ---------- 图标 ---------- */
+
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.icon {
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon--lg {
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+}
+
+/* ---------- 页头 ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  /* 页头这一排是「品牌 + 批次 + 运行状态 + 角色」四组，不换行时窄屏会
+     把文档撑宽（1024 屏实测撑到 1206px，整页横向滚动）。放得下就一行，
+     放不下就折行，不靠横向滚动看内容。 */
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  min-height: var(--size-topbar);
+  padding: 0 var(--space-5);
+  background: var(--color-bg-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.topbar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-primary);
+}
+
+.topbar__name {
+  font-size: calc(var(--text-lg) / 16 * 1rem);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.topbar__batch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.topbar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+/* ---------- 运行摘要条 ---------- */
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-bg-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.summary__metrics {
+  display: flex;
+  align-items: center;
+  /* 数字组也是一排「标签 + 数值」：不换行时 1024 屏实测撑到 1053px，
+     整页横向滚动。放得下一行，放不下就折行。 */
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+.metric {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+}
+
+.metric__label {
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.metric__value {
+  font-size: calc(var(--text-xl) / 16 * 1rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--text-line-number);
+  color: var(--color-text);
+}
+
+.metric__value--danger {
+  color: var(--color-danger);
+}
+
+.metric__value--undecided {
+  color: var(--color-undecided);
+}
+
+/* 摘要条里的文本型读数（批次名），不与概览数字抢视觉权重 */
+.metric--text .metric__value {
+  font-size: calc(var(--text-sm) / 16 * 1rem);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.summary__source {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text-secondary);
+}
+
+.summary__source--stale {
+  display: none;
+  color: var(--color-warning);
+  font-weight: var(--font-weight-medium);
+}
+
+/* 摘要条按真实源健康切换两行：都正常时显示正常行，有源不可用时改显示
+   不可用行（「数据源 X 自 HH:MM 起不可用，已按最后快照显示」）。 */
+.summary__source--stale.is-visible {
+  display: flex;
+}
+
+.summary__source--ok.is-hidden {
+  display: none;
+}
+
+/* ---------- 数据源健康行（摘要条第二行） ---------- */
+
+.summary__sources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1 0 100%;
+  min-width: 0;
+}
+
+.summary__sources-label {
+  flex: 0 0 auto;
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.source-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.source-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-surface);
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.source-chip__dot {
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-undecided);
+}
+
+.source-chip--ok .source-chip__dot {
+  background: var(--color-success);
+}
+
+.source-chip--stale .source-chip__dot {
+  background: var(--color-warning);
+}
+
+.source-chip--failed .source-chip__dot {
+  background: var(--color-danger);
+}
+
+.source-chip--unconfigured .source-chip__dot {
+  background: var(--color-text-placeholder);
+}
+
+.source-chip__name {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.source-chip__time {
+  color: var(--color-text-secondary);
+}
+
+.source-chip--stale .source-chip__name,
+.source-chip--failed .source-chip__name {
+  color: var(--color-warning);
+}
+
+.source-chip--failed .source-chip__name {
+  color: var(--color-danger);
+}
+
+.summary__log {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+  margin-left: auto;
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.summary__log.is-degraded {
+  color: var(--color-danger);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ---------- 两栏布局 + 右侧证据抽屉（浮层） ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: var(--size-sidebar) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  max-width: var(--size-content-max);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-5) var(--space-8);
+}
+
+.panel {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  padding: var(--space-4);
+}
+
+.panel--visits {
+  position: sticky;
+  top: var(--space-4);
+}
+
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.panel__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: calc(var(--text-base) / 16 * 1rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--text-line-tight);
+  color: var(--color-text);
+}
+
+.panel__title--lg {
+  font-size: calc(var(--text-xl) / 16 * 1rem);
+}
+
+.panel__desc {
+  margin-top: var(--space-1);
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text-secondary);
+}
+
+.panel__count {
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- 表单件 ---------- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.field--inline {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.field__label {
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.field__error {
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-danger);
+}
+
+.control {
+  height: var(--size-control-md);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: calc(var(--text-sm) / 16 * 1rem);
+  line-height: var(--text-line-normal);
+}
+
+.control::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+.control:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-surface);
+}
+
+.control:focus {
+  border-color: var(--color-primary);
+}
+
+.control[disabled] {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-placeholder);
+  cursor: not-allowed;
+}
+
+.control.is-invalid {
+  border-color: var(--color-danger);
+}
+
+.control--area {
+  height: auto;
+  padding: var(--space-2) var(--space-3);
+  line-height: var(--text-line-normal);
+  resize: vertical;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  color: var(--color-text-placeholder);
+}
+
+.control--search {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ---------- 按钮 ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: var(--size-control-md);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  color: var(--color-text);
+  font-family: inherit;
+  font-size: calc(var(--text-sm) / 16 * 1rem);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  box-shadow: var(--shadow-1);
+  cursor: pointer;
+  transition: background var(--dur-2) var(--ease-out),
+              border-color var(--dur-2) var(--ease-out),
+              color var(--dur-2) var(--ease-out),
+              transform var(--dur-1) var(--ease-inout);
+}
+
+.btn:hover:not([disabled]) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn:active:not([disabled]) {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.btn[disabled] {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-placeholder);
+  border-color: var(--color-border);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn--primary:hover:not([disabled]) {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  color: var(--color-on-primary);
+}
+
+.btn--primary:active:not([disabled]) {
+  background: var(--color-primary-active);
+  border-color: var(--color-primary-active);
+}
+
+.btn--ghost {
+  background: var(--color-bg-surface);
+  color: var(--color-text-secondary);
+}
+
+.btn--icon {
+  width: var(--size-control-md);
+  padding: 0;
+}
+
+/* ---------- 标签与徽标 ---------- */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: var(--size-control-sm);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  white-space: nowrap;
+}
+
+.tag--info {
+  background: var(--color-info-soft);
+  color: var(--color-info);
+}
+
+.tag--warning {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.tag--undecided {
+  background: var(--color-undecided-soft);
+  color: var(--color-undecided);
+}
+
+.tag--plain {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- 实时连接状态标 ----------
+ * 页头右上角那枚小标：连接中 / 已连接 / 已断开。
+ * 它只说明「实时推送连得怎么样」，不说明业务状态——断线时页面照常能查，
+ * 只是不再有新断点自动亮，所以用警示色而不是刺眼的红。 */
+
+.stream-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: var(--size-control-sm);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  white-space: nowrap;
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+}
+
+.stream-status[data-state="connected"] {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.stream-status[data-state="connecting"] {
+  background: var(--color-info-soft);
+  color: var(--color-info);
+}
+
+.stream-status[data-state="disconnected"] {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+/* 静态模式（?live=off）：不连实时通道，用中性色——不是故障，别吓人。 */
+.stream-status[data-state="static"] {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- 住院列表 ---------- */
+
+.visit-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.visit-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-row-active);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background var(--dur-2) var(--ease-out),
+              border-color var(--dur-2) var(--ease-out);
+}
+
+.visit-item:hover {
+  background: var(--color-bg-subtle);
+}
+
+.visit-item.is-selected {
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
+}
+
+.visit-item__no {
+  font-size: calc(var(--text-sm) / 16 * 1rem);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.visit-item__dept {
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.visit-item__badge {
+  min-width: var(--size-control-sm);
+  height: var(--size-control-sm);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.badge--danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.badge--undecided {
+  background: var(--color-undecided-soft);
+  color: var(--color-undecided);
+}
+
+/* ---------- 断点墙 ---------- */
+
+.wall__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.wall__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.toolbar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-3);
+}
+
+.toolbar .field {
+  flex: 0 1 auto;
+  min-width: calc(var(--size-row) * 4);
+}
+
+.toolbar .btn {
+  margin-left: auto;
+}
+
+/* ---------- 表格 ---------- */
+
+.table-wrap {
+  overflow: auto;
+  max-height: calc(var(--size-row) * 16);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--text-sm) / 16 * 1rem);
+  line-height: var(--text-line-table);
+}
+
+.table__caption {
+  caption-side: top;
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text-secondary);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-sticky);
+  height: var(--size-header);
+  padding: 0 var(--space-3);
+  text-align: left;
+  font-weight: var(--font-weight-semibold);
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text-secondary);
+  background: var(--color-bg-subtle);
+  border-bottom: 1px solid var(--color-border-strong);
+  white-space: nowrap;
+}
+
+.table tbody td {
+  height: var(--size-row);
+  padding: 0 var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table tbody tr:hover {
+  background: var(--color-bg-subtle);
+}
+
+.table tbody tr.is-selected {
+  background: var(--color-primary-soft);
+  box-shadow: inset var(--space-1) 0 0 var(--color-primary);
+}
+
+.table tbody tr.row--undecided td {
+  color: var(--color-text-secondary);
+}
+
+.col-check {
+  width: var(--size-control-md);
+  text-align: center;
+}
+
+.clause {
+  color: var(--color-info);
+  white-space: nowrap;
+  /* 条款号最长能到「八、术前讨论制度 · 第 3 条」：超长截断，鼠标悬停看全文 */
+  display: inline-block;
+  max-width: calc(var(--size-content-max) / 9);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+
+.doc-no {
+  font-family: var(--font-mono);
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text);
+}
+
+.doc-no--none {
+  color: var(--color-text-placeholder);
+}
+
+/* 复选框：原生控件 + 令牌化外观 */
+.check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.check__input {
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+/* 判定徽标：颜色 + 图标 + 文字三重标注 */
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  white-space: nowrap;
+}
+
+.verdict--danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.verdict--undecided {
+  background: var(--color-undecided-soft);
+  color: var(--color-undecided);
+}
+
+.verdict--success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+/* ---------- 分页 ---------- */
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+}
+
+.pager__info {
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text-secondary);
+}
+
+.pager__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ---------- 证据抽屉 ---------- */
+
+/* 证据抽屉：右侧浮层，按需拉出；关闭时不占断点墙宽度，宽度由断点墙独占 */
+.panel--drawer {
+  position: fixed;
+  top: var(--size-topbar);
+  right: 0;
+  bottom: 0;
+  width: var(--size-drawer);
+  max-width: 100%;
+  overflow: auto;
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  box-shadow: var(--shadow-2);
+  visibility: hidden;
+  transform: translateX(100%);
+  transition: transform var(--dur-3) var(--ease-out),
+              visibility 0s linear var(--dur-3);
+  z-index: var(--layer-overlay);
+}
+
+body[data-drawer="open"] .panel--drawer {
+  visibility: visible;
+  transform: translateX(0);
+  transition: transform var(--dur-3) var(--ease-out),
+              visibility 0s linear 0s;
+}
+
+/* 抽屉拉出时，页头与摘要条的内容让出右侧，摘要里的数据源提示不被盖住 */
+body[data-drawer="open"] .topbar,
+body[data-drawer="open"] .summary {
+  padding-right: calc(var(--size-drawer) + var(--space-5));
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: calc(var(--size-row) * 2.5) minmax(0, 1fr);
+  gap: var(--space-2) var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.kv dt {
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.kv dd {
+  font-size: calc(var(--text-sm) / 16 * 1rem);
+  color: var(--color-text);
+  text-align: left;
+}
+
+.drawer__quote {
+  margin: var(--space-3) 0;
+  padding: var(--space-3);
+  border-left: var(--space-1) solid var(--color-info);
+  background: var(--color-info-soft);
+  border-radius: var(--radius-md);
+  font-size: calc(var(--text-sm) / 16 * 1rem);
+  color: var(--color-text);
+}
+
+.drawer__sub {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.doc-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: calc(var(--text-sm) / 16 * 1rem);
+}
+
+/* 采信 / 未采信的文书：一行摆不下，拆成两行（上面是谁，下面是什么） */
+.doc-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-1);
+}
+
+.doc-row__main {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.doc-row__sub {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.doc-list__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+}
+
+.link {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+}
+
+.drawer__note {
+  font-size: calc(var(--text-sm) / 16 * 1rem);
+  color: var(--color-text-secondary);
+}
+
+.drawer__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
+  /* 主操作钉在抽屉底部：证据再长，质控员也不必滚到底才够得着确认键 */
+  position: sticky;
+  bottom: 0;
+  background: var(--color-bg-surface);
+}
+
+/* 依据文号：条款原文下面那行小字（国卫医发〔2018〕8 号） */
+.drawer__basis {
+  margin: calc(var(--space-2) * -1) 0 var(--space-3);
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text-secondary);
+}
+
+/* 小节标题后面的计数（未采信文书几份） */
+.drawer__count {
+  margin-left: var(--space-1);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  font-size: calc(var(--text-2xs) / 16 * 1rem);
+}
+
+/* 未采信的文书：整栏压暗，但剔除原因要看得清 */
+.doc-list--dropped li {
+  color: var(--color-text-secondary);
+}
+
+.doc-list--dropped .doc-no {
+  text-decoration: line-through;
+  text-decoration-color: var(--color-border-strong);
+}
+
+/* 原文行号：文书号与「点回原文行」之间那格 */
+.doc-list__line {
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text-secondary);
+}
+
+/* 制度环节：这份文书落在哪条制度链上 */
+.doc-list__node {
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text-secondary);
+}
+
+/* 空态：这一栏本来就没有条目 */
+.doc-list__empty {
+  display: block;
+  padding: var(--space-2) 0;
+  color: var(--color-text-secondary);
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+}
+
+/* 回执号：开单成功后回填的那一格 */
+.drawer__receipt {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-success);
+  border-radius: var(--radius-md);
+  background: var(--color-success-soft);
+  color: var(--color-text);
+  font-size: calc(var(--text-sm) / 16 * 1rem);
+}
+
+/* ---------- 三态容器 ---------- */
+
+.region {
+  display: none;
+}
+
+.region__hint {
+  padding-top: var(--space-3);
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+body[data-state="ready"] .region--ready,
+body[data-state="loading"] .region--loading,
+body[data-state="empty"] .region--empty,
+body[data-state="error"] .region--error {
+  display: block;
+}
+
+body[data-state="error"] .summary__source--ok {
+  display: none;
+}
+
+body[data-state="error"] .summary__source--stale {
+  display: flex;
+}
+
+/* 空态与错态：图标 + 说明 + 下一步动作 */
+.state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+}
+
+.state__icon {
+  color: var(--color-text-placeholder);
+}
+
+.state__title {
+  font-size: calc(var(--text-lg) / 16 * 1rem);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.state__desc {
+  font-size: calc(var(--text-sm) / 16 * 1rem);
+  color: var(--color-text-secondary);
+  max-width: 48ch;
+}
+
+.state--danger .state__icon {
+  color: var(--color-danger);
+}
+
+/* ---------- 骨架屏 ---------- */
+
+.skeleton {
+  display: block;
+  height: var(--size-control-sm);
+  background: var(--color-bg-subtle);
+  border-radius: var(--radius-sm);
+}
+
+.skeleton--line {
+  width: 100%;
+}
+
+.skeleton--short {
+  width: calc(var(--size-row) * 3);
+}
+
+.skeleton--box {
+  width: var(--size-icon-lg);
+  height: var(--size-icon-lg);
+}
+
+.skeleton-row {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.skeleton-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ---------- 焦点态：所有可交互元素统一 ---------- */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* ---------- 每栏各自的三态 ----------
+ *
+ * 断点墙取数失败时，左边的住院列表不该跟着一起进错态——左栏还能用，
+ * 质控员至少看得见这次核查了哪几个住院。三栏各带一个 data-region-state，
+ * 谁的数据出问题谁进错态。
+ */
+
+[data-region-state="ready"] .region--ready,
+[data-region-state="loading"] .region--loading,
+[data-region-state="empty"] .region--empty,
+[data-region-state="error"] .region--error {
+  display: block;
+}
+
+[data-region-state="ready"] .region:not(.region--ready),
+[data-region-state="loading"] .region:not(.region--loading),
+[data-region-state="empty"] .region:not(.region--empty),
+[data-region-state="error"] .region:not(.region--error) {
+  display: none;
+}
+
+/* ---------- 成功标签与紧凑控件 ---------- */
+
+.tag--success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.tag--danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.control--sm {
+  height: var(--size-control-sm);
+  padding: 0 var(--space-2);
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+}
+
+.btn--sm {
+  height: var(--size-control-sm);
+  padding: 0 var(--space-2);
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+}
+
+/* ---------- 当前生效的筛选条件 ---------- */
+
+.filters-active {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text-secondary);
+}
+
+.filters-active__label {
+  font-weight: var(--font-weight-medium);
+}
+
+.filters-active__chip {
+  display: inline-flex;
+  align-items: center;
+  height: var(--size-control-sm);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+/* ---------- 批量确认回执 ---------- */
+
+.bulk-result {
+  margin-bottom: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+}
+
+.bulk-result__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: calc(var(--text-sm) / 16 * 1rem);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.bulk-result__list {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-5);
+  font-size: calc(var(--text-sm) / 16 * 1rem);
+  color: var(--color-text-secondary);
+}
+
+.bulk-result__item--failed {
+  color: var(--color-danger);
+}
+
+/* ---------- 批量确认失败的行：单独标出，不吞掉 ---------- */
+
+.table tbody tr.row--failed td {
+  background: var(--color-danger-soft);
+}
+
+.table tbody tr.row--failed td:first-child {
+  border-left: 3px solid var(--color-danger);
+}
+
+/* ---------- 反馈条（toast） ---------- */
+
+.toast-stack {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: var(--layer-overlay);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: calc(var(--size-drawer) * 0.9);
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-2);
+  font-size: calc(var(--text-sm) / 16 * 1rem);
+  color: var(--color-text);
+}
+
+.toast--ok {
+  border-left: 3px solid var(--color-success);
+}
+
+.toast--error {
+  border-left: 3px solid var(--color-danger);
+}
+
+/* ---------- 二次确认模态 ---------- */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  background: var(--color-bg-inverse);
+  opacity: 0.55;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal__panel {
+  width: min(28rem, 100%);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-3);
+}
+
+.modal__title {
+  margin: 0 0 var(--space-2);
+  font-size: calc(var(--text-lg) / 16 * 1rem);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.modal__desc {
+  margin: 0;
+  font-size: calc(var(--text-sm) / 16 * 1rem);
+  line-height: var(--line-normal);
+  color: var(--color-text-secondary);
+}
+
+.modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+/* ---------- 弹层里的理由框（批量驳回必填） ---------- */
+
+.modal__reason {
+  margin-top: var(--space-4);
+}
+
+.modal__reason .field__label {
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+/* 危险动作（批量驳回 / 批量开单）：确认按钮换成警示色，别和普通确认混 */
+.btn--danger {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-on-danger);
+}
+
+.btn--danger:hover:not([disabled]) {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-on-danger);
+  opacity: 0.92;
+}
+
+/* ---------- 空态里的下一步动作 ---------- */
+
+.state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* ---------- 批量操作条：勾选后出现 ---------- */
+
+.bulk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+}
+
+/* 没勾选时收起：display 会盖掉 hidden 属性，得显式补回来 */
+.bulk-bar[hidden] {
+  display: none;
+}
+
+.bulk-bar__text {
+  margin: 0;
+  font-size: calc(var(--text-sm) / 16 * 1rem);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.bulk-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* 待重发：不是失败，但也别当成成功——用警告色标出来 */
+.bulk-result__item--pending {
+  color: var(--color-warning);
+}
+
+/* ---------- 反馈语气：成功 / 失败 / 待重发 / 幂等命中 ---------- */
+
+.toast--warn {
+  border-left: 3px solid var(--color-warning);
+}
+
+.toast--info {
+  border-left: 3px solid var(--color-info);
+}
+
+/* ---------- 响应式两档（界面四） ----------
+ *
+ * 桌面基准 **1440**（90rem）：三栏并排，断点墙占主位。
+ * 窄屏 **768**（48rem）：断点墙降为单列，住院列表与证据抽屉退到它下面；
+ * 表格横向滚动而不是挤成一团；链图缩放不塌（缩放比例随视口重算）。
+ * 中间宽度（1024）不单独设档：按 1440 的规则走，靠表格自身的横向滚动兜底。
+ */
+
+@media (max-width: 90rem) {
+  .panel--drawer {
+    width: calc(var(--size-content-max) / 3);
+  }
+
+  /* 表格挤一点：1440 下「状态」列不该被挤出可视区 */
+  .table thead th,
+  .table tbody td {
+    padding: 0 var(--space-2);
+  }
+}
+
+@media (max-width: 48rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel--visits {
+    position: static;
+    max-height: none;
+  }
+
+  .panel--drawer {
+    width: 100%;
+  }
+
+  /* 窄屏下断点墙是主角，住院列表退到上方一行 */
+  .panel--visits {
+    order: -1;
+  }
+
+  .summary {
+    flex-wrap: wrap;
+  }
+
+  .summary__source {
+    margin-left: 0;
+  }
+
+  /* 窄屏：页头右侧的运行状态组与摘要条的数字组逐行排。
+     这两组本身是「不换行的一排」（静态模式 / 本批断点 N 条 / 质控岗，
+     以及住院·断点·待人工判定…），父级换行也带不动它们——不换行时文档
+     宽度被撑到 1206px，768 屏上整页横向滚动。 */
+  .topbar {
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-4);
+  }
+
+  .topbar__right {
+    margin-left: 0;
+  }
+
+  .summary__metrics {
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-4);
+  }
+
+  .summary__log {
+    margin-left: 0;
+  }
+
+  .source-list {
+    flex-wrap: wrap;
+  }
+
+  /* 工具栏逐行排，别挤成一排看不清 */
+  .toolbar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* 表格横向滚动：宽表挤成单列会把住院号折断 */
+  .table-wrap {
+    overflow-x: auto;
+  }
+
+  .table {
+    min-width: var(--size-content-max);
+  }
+
+  .wall__actions,
+  .bulk-bar,
+  .bulk-bar__actions {
+    width: 100%;
+  }
+
+  .bulk-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .chain__legend {
+    display: none;
+  }
+}
+
+/* ---------- 动效三处（uis/UI_BASELINE.md · 超过三处就是装饰） ----------
+ *
+ * 1. **按钮按下 1px 位移** —— .btn:active（--dur-1 120ms）
+ * 2. **面板进出 240ms** —— 证据抽屉 / 链图浮层（--dur-3）
+ * 3. **视图切换 320ms** —— 换批次、重取断点墙（--dur-4，CSS View Transitions）
+ *
+ * 悬停变色、按钮底色这些用 --dur-2 的颜色过渡，属于**状态反馈**，不是动效；
+ * prefers-reduced-motion 下一律归零（见下面的降级块）。
+ */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--dur-4);
+  animation-timing-function: var(--ease-in);
+}
+
+/* ---------- 动效降级：prefers-reduced-motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-4: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* ---------- 制度链自绘 SVG（全屏浮层） ----------
+ *
+ * 这一屏是本产品最亮眼的一张画面：横轴时间、纵轴制度链分层、边是条款
+ * 声明的依赖关系。颜色一律走令牌——链边、节点、倒挂、未发生四类各有
+ * 一个语义色，页面不写死任何色值。
+ */
+
+.panel--chain {
+  position: fixed;
+  top: var(--size-topbar);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: var(--layer-overlay);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow: hidden;
+  border-radius: 0;
+  box-shadow: var(--shadow-3);
+}
+
+/* 浮层默认收起；[hidden] 的默认 display:none 会被上面的 flex 覆盖，这里补回来 */
+.panel--chain[hidden] {
+  display: none;
+}
+
+.chain__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.chain__intro {
+  min-width: 0;
+}
+
+.chain__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.chain__legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-right: var(--space-2);
+}
+
+.chain__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text-secondary);
+}
+
+.chain__swatch {
+  display: inline-block;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-chain-node);
+}
+
+.chain__swatch--inverted {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+.chain__swatch--missing {
+  border-style: dashed;
+  border-color: var(--color-chain-missing);
+  background: var(--color-bg-page);
+}
+
+.chain__swatch--amended {
+  border-color: var(--color-warning);
+  background: var(--color-warning-soft);
+}
+
+.chain__zoom {
+  font-size: calc(var(--text-xs) / 16 * 1rem);
+  color: var(--color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.btn--icon {
+  padding: 0;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
+  justify-content: center;
+}
+
+.chain__canvas {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-page);
+}
+
+.chain__svg {
+  display: block;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  /* 窄屏下整张图等比缩进视口，不横向溢出；缩放靠 viewBox，比例不变形 */
+  max-width: 100%;
+  height: auto;
+}
+
+.chain__svg.is-panning {
+  cursor: grabbing;
+}
+
+.chain__focus {
+  font-size: calc(var(--text-sm) / 16 * 1rem);
+  color: var(--color-text-secondary);
+}
+
+/* 链图里的图形：分层带、刻度、依赖边、节点 */
+
+.chain__band {
+  fill: var(--color-bg-subtle);
+}
+
+.chain__band-label {
+  fill: var(--color-text);
+  font-size: calc(var(--text-sm) / 16 * 1rem);
+  font-weight: var(--font-weight-semibold);
+}
+
+.chain__band-count {
+  fill: var(--color-text-secondary);
+  font-size: calc(var(--text-2xs) / 16 * 1rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.chain__grid {
+  stroke: var(--color-chart-grid);
+  stroke-width: 1;
+}
+
+.chain__tick {
+  fill: var(--color-text-secondary);
+  font-size: calc(var(--text-2xs) / 16 * 1rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.chain__axis-caption {
+  fill: var(--color-text-placeholder);
+  font-size: calc(var(--text-2xs) / 16 * 1rem);
+}
+
+.chain-edge {
+  fill: none;
+  stroke: var(--color-chain-edge);
+  stroke-width: 2;
+  transition: opacity var(--dur-2) var(--ease-out);
+}
+
+.chain-edge--inverted {
+  stroke: var(--color-danger);
+  stroke-width: 2;
+}
+
+.chain-edge--missing {
+  stroke: var(--color-chain-missing);
+  stroke-dasharray: 4 3;
+}
+
+.chain-edge.is-focused {
+  stroke: var(--color-primary);
+}
+
+/* 聚焦时倒挂的边仍保留告警色——聚焦是让人看清，不是把告警抹掉 */
+.chain-edge--inverted.is-focused {
+  stroke: var(--color-danger);
+}
+
+.chain-edge.is-dimmed {
+  opacity: 0.16;
+}
+
+.chain-edge__label {
+  fill: var(--color-danger);
+  font-size: calc(var(--text-2xs) / 16 * 1rem);
+  font-weight: var(--font-weight-semibold);
+}
+
+.chain-arrow path {
+  fill: var(--color-chain-edge);
+}
+
+.chain-arrow--inverted path {
+  fill: var(--color-danger);
+}
+
+.chain-arrow--missing path {
+  fill: var(--color-chain-missing);
+}
+
+.chain-node {
+  cursor: pointer;
+  transition: opacity var(--dur-2) var(--ease-out);
+}
+
+.chain-node__box {
+  fill: var(--color-chain-node);
+  stroke: var(--color-border-strong);
+  stroke-width: 1;
+}
+
+.chain-node__label {
+  fill: var(--color-text);
+  font-size: calc(var(--text-sm) / 16 * 1rem);
+  font-weight: var(--font-weight-medium);
+}
+
+.chain-node__meta {
+  fill: var(--color-text-secondary);
+  font-size: calc(var(--text-2xs) / 16 * 1rem);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 补记：只标记，不判违规（官方文件未规定补记违规性） */
+.chain-node--amended .chain-node__box {
+  stroke: var(--color-warning);
+  fill: var(--color-warning-soft);
+}
+
+/* 缺环占位：虚线框 + 「未发生」 */
+.chain-node--missing .chain-node__box {
+  fill: var(--color-bg-page);
+  stroke: var(--color-chain-missing);
+  stroke-dasharray: 5 3;
+}
+
+.chain-node--missing .chain-node__label {
+  fill: var(--color-text-secondary);
+}
+
+/* 归位不确定：候选不唯一，等人工指定 */
+.chain-node--uncertain .chain-node__box {
+  stroke-dasharray: 2 2;
+}
+
+.chain-node.is-focused .chain-node__box {
+  stroke: var(--color-primary);
+  stroke-width: 2;
+}
+
+.chain-node.is-dimmed {
+  opacity: 0.2;
+}
+
+/* 键盘可达：节点可聚焦，焦点可见用描边表示（不用 outline:none 了事） */
+.chain-node:focus {
+  outline: none;
+}
+
+.chain-node:focus-visible .chain-node__box {
+  stroke: var(--color-ring);
+  stroke-width: 2;
+}
+
+/* 链图在窄屏下等比缩放（见上面的 .chain__svg），图例先收起来 */
+@media (max-width: 48rem) {
+  .chain__legend {
+    display: none;
+  }
+}

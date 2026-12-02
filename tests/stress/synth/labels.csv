@@ -1,0 +1,246 @@
+visit_no,inversion_type,rule_code,doc_id,related_id,detail
+<SYNTH_VISIT_0001>,preop_after_order,R1,DOC-0001-035,ORD-0001-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 120 分钟）
+<SYNTH_VISIT_0002>,consult_over_24h,R5,DOC-0002-031,DOC-0002-030,会诊申请后 3441 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0002>,rescue_over_6h,R14,DOC-0002-051,DOC-0002-050,抢救完成后 649 分钟才记入抢救记录，超过 6 小时
+<SYNTH_VISIT_0004>,critical_missing_recheck,R10,DOC-0004-042,LAB-0004-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0006>,critical_missing_notify,R11,DOC-0006-051,LAB-0006-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0006>,preop_after_order,R1,DOC-0006-047,ORD-0006-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 240 分钟）
+<SYNTH_VISIT_0006>,ward_round_insufficient,R7,DOC-0006-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0007>,missing_preop_discussion,R2,ORD-0007-003,ORD-0007-003,有手术医嘱与手术记录，但全院无术前讨论记录（缺环）
+<SYNTH_VISIT_0009>,consult_over_24h,R5,DOC-0009-034,DOC-0009-033,会诊申请后 1779 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0010>,death_discussion_over_7d,R15,DOC-0010-067,DOC-0010-066,死亡后第 8 天才完成病例讨论，超过 1 周
+<SYNTH_VISIT_0011>,critical_missing_recheck,R10,DOC-0011-049,LAB-0011-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0011>,preop_after_order,R1,DOC-0011-045,ORD-0011-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 300 分钟）
+<SYNTH_VISIT_0013>,ward_round_insufficient,R7,DOC-0013-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0016>,consult_over_24h,R5,DOC-0016-037,DOC-0016-036,会诊申请后 2921 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0017>,critical_missing_notify,R11,DOC-0017-049,LAB-0017-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0018>,critical_missing_recheck,R10,DOC-0018-056,LAB-0018-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0020>,ward_round_insufficient,R7,DOC-0020-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0021>,preop_after_order,R1,DOC-0021-039,ORD-0021-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 60 分钟）
+<SYNTH_VISIT_0023>,consult_over_24h,R5,DOC-0023-040,DOC-0023-039,会诊申请后 2808 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0025>,critical_missing_recheck,R10,DOC-0025-037,LAB-0025-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0026>,preop_after_order,R1,DOC-0026-036,ORD-0026-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 60 分钟）
+<SYNTH_VISIT_0027>,death_discussion_over_7d,R15,DOC-0027-055,DOC-0027-054,死亡后第 12 天才完成病例讨论，超过 1 周
+<SYNTH_VISIT_0027>,rescue_over_6h,R14,DOC-0027-053,DOC-0027-052,抢救完成后 629 分钟才记入抢救记录，超过 6 小时
+<SYNTH_VISIT_0027>,ward_round_insufficient,R7,DOC-0027-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0028>,critical_missing_notify,R11,DOC-0028-045,LAB-0028-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0030>,consult_over_24h,R5,DOC-0030-041,DOC-0030-040,会诊申请后 1887 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0031>,preop_after_order,R1,DOC-0031-033,ORD-0031-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 120 分钟）
+<SYNTH_VISIT_0032>,critical_missing_recheck,R10,DOC-0032-036,LAB-0032-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0033>,missing_preop_discussion,R2,ORD-0033-004,ORD-0033-004,有手术医嘱与手术记录，但全院无术前讨论记录（缺环）
+<SYNTH_VISIT_0034>,ward_round_insufficient,R7,DOC-0034-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0037>,consult_over_24h,R5,DOC-0037-028,DOC-0037-027,会诊申请后 1676 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0039>,critical_missing_notify,R11,DOC-0039-043,LAB-0039-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0039>,critical_missing_recheck,R10,DOC-0039-043,LAB-0039-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0041>,preop_after_order,R1,DOC-0041-042,ORD-0041-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 60 分钟）
+<SYNTH_VISIT_0041>,ward_round_insufficient,R7,DOC-0041-015,,住院第 4 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0044>,consult_over_24h,R5,DOC-0044-031,DOC-0044-030,会诊申请后 3119 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0044>,death_discussion_over_7d,R15,DOC-0044-047,DOC-0044-046,死亡后第 10 天才完成病例讨论，超过 1 周
+<SYNTH_VISIT_0046>,critical_missing_recheck,R10,DOC-0046-044,LAB-0046-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0046>,missing_preop_discussion,R2,ORD-0046-003,ORD-0046-003,有手术医嘱与手术记录，但全院无术前讨论记录（缺环）
+<SYNTH_VISIT_0048>,ward_round_insufficient,R7,DOC-0048-015,,住院第 4 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0050>,critical_missing_notify,R11,DOC-0050-040,LAB-0050-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0051>,consult_over_24h,R5,DOC-0051-033,DOC-0051-032,会诊申请后 3387 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0051>,preop_after_order,R1,DOC-0051-038,ORD-0051-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 60 分钟）
+<SYNTH_VISIT_0052>,rescue_over_6h,R14,DOC-0052-057,DOC-0052-056,抢救完成后 567 分钟才记入抢救记录，超过 6 小时
+<SYNTH_VISIT_0053>,critical_missing_recheck,R10,DOC-0053-050,LAB-0053-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0055>,ward_round_insufficient,R7,DOC-0055-013,,住院第 3 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0058>,consult_over_24h,R5,DOC-0058-035,DOC-0058-034,会诊申请后 2088 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0059>,missing_preop_discussion,R2,ORD-0059-003,ORD-0059-003,有手术医嘱与手术记录，但全院无术前讨论记录（缺环）
+<SYNTH_VISIT_0060>,critical_missing_recheck,R10,DOC-0060-046,LAB-0060-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0061>,critical_missing_notify,R11,DOC-0061-038,LAB-0061-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0061>,death_discussion_over_7d,R15,DOC-0061-053,DOC-0061-052,死亡后第 8 天才完成病例讨论，超过 1 周
+<SYNTH_VISIT_0061>,preop_after_order,R1,DOC-0061-034,ORD-0061-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 240 分钟）
+<SYNTH_VISIT_0062>,ward_round_insufficient,R7,DOC-0062-012,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0065>,consult_over_24h,R5,DOC-0065-039,DOC-0065-038,会诊申请后 3855 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0066>,preop_after_order,R1,DOC-0066-047,ORD-0066-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 60 分钟）
+<SYNTH_VISIT_0067>,critical_missing_recheck,R10,DOC-0067-038,LAB-0067-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0069>,ward_round_insufficient,R7,DOC-0069-012,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0071>,preop_after_order,R1,DOC-0071-044,ORD-0071-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 300 分钟）
+<SYNTH_VISIT_0072>,consult_over_24h,R5,DOC-0072-043,DOC-0072-042,会诊申请后 3038 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0072>,critical_missing_notify,R11,DOC-0072-048,LAB-0072-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0074>,critical_missing_recheck,R10,DOC-0074-040,LAB-0074-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0076>,ward_round_insufficient,R7,DOC-0076-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0077>,rescue_over_6h,R14,DOC-0077-060,DOC-0077-059,抢救完成后 668 分钟才记入抢救记录，超过 6 小时
+<SYNTH_VISIT_0078>,death_discussion_over_7d,R15,DOC-0078-066,DOC-0078-065,死亡后第 10 天才完成病例讨论，超过 1 周
+<SYNTH_VISIT_0079>,consult_over_24h,R5,DOC-0079-029,DOC-0079-028,会诊申请后 3865 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0081>,critical_missing_recheck,R10,DOC-0081-043,LAB-0081-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0081>,preop_after_order,R1,DOC-0081-039,ORD-0081-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 60 分钟）
+<SYNTH_VISIT_0083>,critical_missing_notify,R11,DOC-0083-051,LAB-0083-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0083>,ward_round_insufficient,R7,DOC-0083-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0085>,missing_preop_discussion,R2,ORD-0085-003,ORD-0085-003,有手术医嘱与手术记录，但全院无术前讨论记录（缺环）
+<SYNTH_VISIT_0086>,consult_over_24h,R5,DOC-0086-032,DOC-0086-031,会诊申请后 1936 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0086>,preop_after_order,R1,DOC-0086-037,ORD-0086-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 240 分钟）
+<SYNTH_VISIT_0088>,critical_missing_recheck,R10,DOC-0088-045,LAB-0088-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0090>,ward_round_insufficient,R7,DOC-0090-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0091>,preop_after_order,R1,DOC-0091-033,ORD-0091-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 300 分钟）
+<SYNTH_VISIT_0093>,consult_over_24h,R5,DOC-0093-034,DOC-0093-033,会诊申请后 2784 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0094>,critical_missing_notify,R11,DOC-0094-046,LAB-0094-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0095>,critical_missing_recheck,R10,DOC-0095-049,LAB-0095-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0095>,death_discussion_over_7d,R15,DOC-0095-059,DOC-0095-058,死亡后第 8 天才完成病例讨论，超过 1 周
+<SYNTH_VISIT_0097>,ward_round_insufficient,R7,DOC-0097-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0098>,missing_preop_discussion,R2,ORD-0098-004,ORD-0098-004,有手术医嘱与手术记录，但全院无术前讨论记录（缺环）
+<SYNTH_VISIT_0100>,consult_over_24h,R5,DOC-0100-037,DOC-0100-036,会诊申请后 3829 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0101>,preop_after_order,R1,DOC-0101-045,ORD-0101-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 300 分钟）
+<SYNTH_VISIT_0102>,critical_missing_recheck,R10,DOC-0102-051,LAB-0102-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0102>,rescue_over_6h,R14,DOC-0102-061,DOC-0102-060,抢救完成后 452 分钟才记入抢救记录，超过 6 小时
+<SYNTH_VISIT_0104>,ward_round_insufficient,R7,DOC-0104-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0105>,critical_missing_notify,R11,DOC-0105-043,LAB-0105-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0106>,preop_after_order,R1,DOC-0106-042,ORD-0106-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 240 分钟）
+<SYNTH_VISIT_0107>,consult_over_24h,R5,DOC-0107-039,DOC-0107-038,会诊申请后 3543 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0109>,critical_missing_recheck,R10,DOC-0109-037,LAB-0109-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0111>,missing_preop_discussion,R2,ORD-0111-003,ORD-0111-003,有手术医嘱与手术记录，但全院无术前讨论记录（缺环）
+<SYNTH_VISIT_0111>,ward_round_insufficient,R7,DOC-0111-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0112>,death_discussion_over_7d,R15,DOC-0112-060,DOC-0112-059,死亡后第 9 天才完成病例讨论，超过 1 周
+<SYNTH_VISIT_0114>,consult_over_24h,R5,DOC-0114-041,DOC-0114-040,会诊申请后 3918 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0116>,critical_missing_notify,R11,DOC-0116-036,LAB-0116-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0116>,critical_missing_recheck,R10,DOC-0116-036,LAB-0116-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0118>,ward_round_insufficient,R7,DOC-0118-015,,住院第 4 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0121>,consult_over_24h,R5,DOC-0121-028,DOC-0121-027,会诊申请后 1668 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0121>,preop_after_order,R1,DOC-0121-033,ORD-0121-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 240 分钟）
+<SYNTH_VISIT_0123>,critical_missing_recheck,R10,DOC-0123-046,LAB-0123-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0125>,ward_round_insufficient,R7,DOC-0125-013,,住院第 3 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0126>,preop_after_order,R1,DOC-0126-046,ORD-0126-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 180 分钟）
+<SYNTH_VISIT_0127>,critical_missing_notify,R11,DOC-0127-037,LAB-0127-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0127>,rescue_over_6h,R14,DOC-0127-057,DOC-0127-056,抢救完成后 531 分钟才记入抢救记录，超过 6 小时
+<SYNTH_VISIT_0128>,consult_over_24h,R5,DOC-0128-031,DOC-0128-030,会诊申请后 2582 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0129>,death_discussion_over_7d,R15,DOC-0129-053,DOC-0129-052,死亡后第 12 天才完成病例讨论，超过 1 周
+<SYNTH_VISIT_0130>,critical_missing_recheck,R10,DOC-0130-044,LAB-0130-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0131>,preop_after_order,R1,DOC-0131-043,ORD-0131-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 300 分钟）
+<SYNTH_VISIT_0132>,ward_round_insufficient,R7,DOC-0132-013,,住院第 3 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0135>,consult_over_24h,R5,DOC-0135-033,DOC-0135-032,会诊申请后 4311 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0137>,critical_missing_recheck,R10,DOC-0137-048,LAB-0137-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0137>,missing_preop_discussion,R2,ORD-0137-003,ORD-0137-003,有手术医嘱与手术记录，但全院无术前讨论记录（缺环）
+<SYNTH_VISIT_0138>,critical_missing_notify,R11,DOC-0138-054,LAB-0138-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0139>,ward_round_insufficient,R7,DOC-0139-012,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0141>,preop_after_order,R1,DOC-0141-038,ORD-0141-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 300 分钟）
+<SYNTH_VISIT_0142>,consult_over_24h,R5,DOC-0142-036,DOC-0142-035,会诊申请后 3007 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0144>,critical_missing_recheck,R10,DOC-0144-047,LAB-0144-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0146>,death_discussion_over_7d,R15,DOC-0146-050,DOC-0146-049,死亡后第 11 天才完成病例讨论，超过 1 周
+<SYNTH_VISIT_0146>,preop_after_order,R1,DOC-0146-035,ORD-0146-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 180 分钟）
+<SYNTH_VISIT_0146>,ward_round_insufficient,R7,DOC-0146-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0149>,consult_over_24h,R5,DOC-0149-040,DOC-0149-039,会诊申请后 1916 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0149>,critical_missing_notify,R11,DOC-0149-049,LAB-0149-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0150>,missing_preop_discussion,R2,ORD-0150-003,ORD-0150-003,有手术医嘱与手术记录，但全院无术前讨论记录（缺环）
+<SYNTH_VISIT_0151>,critical_missing_recheck,R10,DOC-0151-038,LAB-0151-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0151>,preop_after_order,R1,DOC-0151-034,ORD-0151-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 60 分钟）
+<SYNTH_VISIT_0152>,rescue_over_6h,R14,DOC-0152-047,DOC-0152-046,抢救完成后 473 分钟才记入抢救记录，超过 6 小时
+<SYNTH_VISIT_0153>,ward_round_insufficient,R7,DOC-0153-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0156>,consult_over_24h,R5,DOC-0156-043,DOC-0156-042,会诊申请后 3271 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0158>,critical_missing_recheck,R10,DOC-0158-043,LAB-0158-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0160>,critical_missing_notify,R11,DOC-0160-041,LAB-0160-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0160>,ward_round_insufficient,R7,DOC-0160-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0161>,preop_after_order,R1,DOC-0161-045,ORD-0161-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 240 分钟）
+<SYNTH_VISIT_0163>,consult_over_24h,R5,DOC-0163-028,DOC-0163-027,会诊申请后 2047 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0163>,death_discussion_over_7d,R15,DOC-0163-060,DOC-0163-059,死亡后第 11 天才完成病例讨论，超过 1 周
+<SYNTH_VISIT_0163>,missing_preop_discussion,R2,ORD-0163-004,ORD-0163-004,有手术医嘱与手术记录，但全院无术前讨论记录（缺环）
+<SYNTH_VISIT_0165>,critical_missing_recheck,R10,DOC-0165-043,LAB-0165-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0166>,preop_after_order,R1,DOC-0166-042,ORD-0166-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 120 分钟）
+<SYNTH_VISIT_0167>,ward_round_insufficient,R7,DOC-0167-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0170>,consult_over_24h,R5,DOC-0170-031,DOC-0170-030,会诊申请后 2897 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0171>,critical_missing_notify,R11,DOC-0171-044,LAB-0171-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0171>,preop_after_order,R1,DOC-0171-040,ORD-0171-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 120 分钟）
+<SYNTH_VISIT_0172>,critical_missing_recheck,R10,DOC-0172-042,LAB-0172-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0174>,ward_round_insufficient,R7,DOC-0174-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0177>,consult_over_24h,R5,DOC-0177-034,DOC-0177-033,会诊申请后 2298 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0177>,rescue_over_6h,R14,DOC-0177-054,DOC-0177-053,抢救完成后 760 分钟才记入抢救记录，超过 6 小时
+<SYNTH_VISIT_0179>,critical_missing_recheck,R10,DOC-0179-048,LAB-0179-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0180>,death_discussion_over_7d,R15,DOC-0180-057,DOC-0180-056,死亡后第 13 天才完成病例讨论，超过 1 周
+<SYNTH_VISIT_0181>,preop_after_order,R1,DOC-0181-032,ORD-0181-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 180 分钟）
+<SYNTH_VISIT_0181>,ward_round_insufficient,R7,DOC-0181-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0182>,critical_missing_notify,R11,DOC-0182-040,LAB-0182-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0184>,consult_over_24h,R5,DOC-0184-037,DOC-0184-036,会诊申请后 3220 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0186>,critical_missing_recheck,R10,DOC-0186-050,LAB-0186-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0186>,preop_after_order,R1,DOC-0186-046,ORD-0186-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 300 分钟）
+<SYNTH_VISIT_0188>,ward_round_insufficient,R7,DOC-0188-015,,住院第 4 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0189>,missing_preop_discussion,R2,ORD-0189-003,ORD-0189-003,有手术医嘱与手术记录，但全院无术前讨论记录（缺环）
+<SYNTH_VISIT_0191>,consult_over_24h,R5,DOC-0191-038,DOC-0191-037,会诊申请后 2806 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0191>,preop_after_order,R1,DOC-0191-043,ORD-0191-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 240 分钟）
+<SYNTH_VISIT_0193>,critical_missing_notify,R11,DOC-0193-040,LAB-0193-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0193>,critical_missing_recheck,R10,DOC-0193-040,LAB-0193-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0195>,ward_round_insufficient,R7,DOC-0195-015,,住院第 4 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0197>,death_discussion_over_7d,R15,DOC-0197-060,DOC-0197-059,死亡后第 8 天才完成病例讨论，超过 1 周
+<SYNTH_VISIT_0198>,consult_over_24h,R5,DOC-0198-041,DOC-0198-040,会诊申请后 3582 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0200>,critical_missing_recheck,R10,DOC-0200-036,LAB-0200-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0201>,preop_after_order,R1,DOC-0201-038,ORD-0201-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 180 分钟）
+<SYNTH_VISIT_0202>,missing_preop_discussion,R2,ORD-0202-003,ORD-0202-003,有手术医嘱与手术记录，但全院无术前讨论记录（缺环）
+<SYNTH_VISIT_0202>,rescue_over_6h,R14,DOC-0202-058,DOC-0202-057,抢救完成后 451 分钟才记入抢救记录，超过 6 小时
+<SYNTH_VISIT_0202>,ward_round_insufficient,R7,DOC-0202-013,,住院第 3 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0204>,critical_missing_notify,R11,DOC-0204-046,LAB-0204-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0205>,consult_over_24h,R5,DOC-0205-029,DOC-0205-028,会诊申请后 3466 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0206>,preop_after_order,R1,DOC-0206-036,ORD-0206-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 60 分钟）
+<SYNTH_VISIT_0207>,critical_missing_recheck,R10,DOC-0207-042,LAB-0207-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0209>,ward_round_insufficient,R7,DOC-0209-012,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0211>,preop_after_order,R1,DOC-0211-034,ORD-0211-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 120 分钟）
+<SYNTH_VISIT_0212>,consult_over_24h,R5,DOC-0212-031,DOC-0212-030,会诊申请后 2819 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0214>,critical_missing_recheck,R10,DOC-0214-045,LAB-0214-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0214>,death_discussion_over_7d,R15,DOC-0214-060,DOC-0214-059,死亡后第 8 天才完成病例讨论，超过 1 周
+<SYNTH_VISIT_0215>,critical_missing_notify,R11,DOC-0215-047,LAB-0215-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0215>,missing_preop_discussion,R2,ORD-0215-003,ORD-0215-003,有手术医嘱与手术记录，但全院无术前讨论记录（缺环）
+<SYNTH_VISIT_0216>,ward_round_insufficient,R7,DOC-0216-012,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0219>,consult_over_24h,R5,DOC-0219-034,DOC-0219-033,会诊申请后 2766 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0221>,critical_missing_recheck,R10,DOC-0221-049,LAB-0221-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0221>,preop_after_order,R1,DOC-0221-045,ORD-0221-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 240 分钟）
+<SYNTH_VISIT_0223>,ward_round_insufficient,R7,DOC-0223-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0226>,consult_over_24h,R5,DOC-0226-037,DOC-0226-036,会诊申请后 1659 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0226>,critical_missing_notify,R11,DOC-0226-046,LAB-0226-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0226>,preop_after_order,R1,DOC-0226-042,ORD-0226-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 240 分钟）
+<SYNTH_VISIT_0227>,rescue_over_6h,R14,DOC-0227-060,DOC-0227-059,抢救完成后 605 分钟才记入抢救记录，超过 6 小时
+<SYNTH_VISIT_0228>,critical_missing_recheck,R10,DOC-0228-051,LAB-0228-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0230>,ward_round_insufficient,R7,DOC-0230-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0231>,death_discussion_over_7d,R15,DOC-0231-054,DOC-0231-053,死亡后第 14 天才完成病例讨论，超过 1 周
+<SYNTH_VISIT_0231>,preop_after_order,R1,DOC-0231-039,ORD-0231-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 60 分钟）
+<SYNTH_VISIT_0233>,consult_over_24h,R5,DOC-0233-040,DOC-0233-039,会诊申请后 2133 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0235>,critical_missing_recheck,R10,DOC-0235-037,LAB-0235-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0237>,critical_missing_notify,R11,DOC-0237-042,LAB-0237-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0237>,ward_round_insufficient,R7,DOC-0237-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0240>,consult_over_24h,R5,DOC-0240-042,DOC-0240-041,会诊申请后 1591 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0241>,missing_preop_discussion,R2,ORD-0241-003,ORD-0241-003,有手术医嘱与手术记录，但全院无术前讨论记录（缺环）
+<SYNTH_VISIT_0242>,critical_missing_recheck,R10,DOC-0242-040,LAB-0242-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0244>,ward_round_insufficient,R7,DOC-0244-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0246>,preop_after_order,R1,DOC-0246-047,ORD-0246-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 240 分钟）
+<SYNTH_VISIT_0247>,consult_over_24h,R5,DOC-0247-028,DOC-0247-027,会诊申请后 1741 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0248>,critical_missing_notify,R11,DOC-0248-039,LAB-0248-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0248>,death_discussion_over_7d,R15,DOC-0248-049,DOC-0248-048,死亡后第 11 天才完成病例讨论，超过 1 周
+<SYNTH_VISIT_0249>,critical_missing_recheck,R10,DOC-0249-043,LAB-0249-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0251>,preop_after_order,R1,DOC-0251-043,ORD-0251-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 120 分钟）
+<SYNTH_VISIT_0251>,ward_round_insufficient,R7,DOC-0251-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0252>,rescue_over_6h,R14,DOC-0252-057,DOC-0252-056,抢救完成后 587 分钟才记入抢救记录，超过 6 小时
+<SYNTH_VISIT_0254>,consult_over_24h,R5,DOC-0254-031,DOC-0254-030,会诊申请后 3732 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0254>,missing_preop_discussion,R2,ORD-0254-003,ORD-0254-003,有手术医嘱与手术记录，但全院无术前讨论记录（缺环）
+<SYNTH_VISIT_0256>,critical_missing_recheck,R10,DOC-0256-043,LAB-0256-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0258>,ward_round_insufficient,R7,DOC-0258-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0259>,critical_missing_notify,R11,DOC-0259-037,LAB-0259-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0261>,consult_over_24h,R5,DOC-0261-034,DOC-0261-033,会诊申请后 4285 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0261>,preop_after_order,R1,DOC-0261-039,ORD-0261-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 120 分钟）
+<SYNTH_VISIT_0263>,critical_missing_recheck,R10,DOC-0263-050,LAB-0263-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0265>,death_discussion_over_7d,R15,DOC-0265-052,DOC-0265-051,死亡后第 13 天才完成病例讨论，超过 1 周
+<SYNTH_VISIT_0265>,ward_round_insufficient,R7,DOC-0265-015,,住院第 4 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0266>,preop_after_order,R1,DOC-0266-036,ORD-0266-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 240 分钟）
+<SYNTH_VISIT_0267>,missing_preop_discussion,R2,ORD-0267-003,ORD-0267-003,有手术医嘱与手术记录，但全院无术前讨论记录（缺环）
+<SYNTH_VISIT_0268>,consult_over_24h,R5,DOC-0268-036,DOC-0268-035,会诊申请后 4037 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0270>,critical_missing_notify,R11,DOC-0270-050,LAB-0270-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0270>,critical_missing_recheck,R10,DOC-0270-050,LAB-0270-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0271>,preop_after_order,R1,DOC-0271-033,ORD-0271-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 180 分钟）
+<SYNTH_VISIT_0272>,ward_round_insufficient,R7,DOC-0272-013,,住院第 3 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0275>,consult_over_24h,R5,DOC-0275-038,DOC-0275-037,会诊申请后 1744 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0277>,critical_missing_recheck,R10,DOC-0277-037,LAB-0277-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0277>,rescue_over_6h,R14,DOC-0277-052,DOC-0277-051,抢救完成后 738 分钟才记入抢救记录，超过 6 小时
+<SYNTH_VISIT_0279>,ward_round_insufficient,R7,DOC-0279-013,,住院第 3 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0281>,critical_missing_notify,R11,DOC-0281-047,LAB-0281-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0281>,preop_after_order,R1,DOC-0281-043,ORD-0281-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 60 分钟）
+<SYNTH_VISIT_0282>,consult_over_24h,R5,DOC-0282-042,DOC-0282-041,会诊申请后 1749 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0282>,death_discussion_over_7d,R15,DOC-0282-064,DOC-0282-063,死亡后第 14 天才完成病例讨论，超过 1 周
+<SYNTH_VISIT_0284>,critical_missing_recheck,R10,DOC-0284-036,LAB-0284-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0286>,preop_after_order,R1,DOC-0286-040,ORD-0286-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 300 分钟）
+<SYNTH_VISIT_0286>,ward_round_insufficient,R7,DOC-0286-012,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0289>,consult_over_24h,R5,DOC-0289-029,DOC-0289-028,会诊申请后 3808 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0291>,critical_missing_recheck,R10,DOC-0291-042,LAB-0291-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0291>,preop_after_order,R1,DOC-0291-038,ORD-0291-003,术前讨论记录时间晚于手术医嘱开立时间（倒挂 120 分钟）
+<SYNTH_VISIT_0292>,critical_missing_notify,R11,DOC-0292-042,LAB-0292-001,危急值接收后无通知医师记录
+<SYNTH_VISIT_0293>,missing_preop_discussion,R2,ORD-0293-004,ORD-0293-004,有手术医嘱与手术记录，但全院无术前讨论记录（缺环）
+<SYNTH_VISIT_0293>,ward_round_insufficient,R7,DOC-0293-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次
+<SYNTH_VISIT_0296>,consult_over_24h,R5,DOC-0296-031,DOC-0296-030,会诊申请后 4083 分钟才有会诊记录，超过普通会诊 24 小时时限
+<SYNTH_VISIT_0298>,critical_missing_recheck,R10,DOC-0298-049,LAB-0298-001,危急值报出后无复读（双人核对）记录
+<SYNTH_VISIT_0299>,death_discussion_over_7d,R15,DOC-0299-060,DOC-0299-059,死亡后第 11 天才完成病例讨论，超过 1 周
+<SYNTH_VISIT_0300>,ward_round_insufficient,R7,DOC-0300-013,,住院第 2 天为工作日，应查房 2 次，实际只有 1 次

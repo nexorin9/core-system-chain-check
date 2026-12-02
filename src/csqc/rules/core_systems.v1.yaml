@@ -1,0 +1,584 @@
+# 核心制度条款表 · 第 1 版（2026.12.01 版）
+#
+# 本文件是条款表的**第 1 个版本**，由版本索引 core_systems.yaml 登记：
+#   版本号 2026.12.01 / 生效区间 2018-11-01 → 2026-12-14
+#
+# 依据：医疗质量安全核心制度要点（18 项全文）
+# 文号：国卫医发〔2018〕8 号
+# 原文：domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html
+# 核验：python cf_corpus.py --grep "核心制度"
+#
+# R1–R15 为可判定条款：每条都有依赖边 / 计数阈值 / 适用范围 / 生效日期，
+# 可直接交给判定算子。R16–R18 进「判不了」清单：官方文件未给量化界，
+# 产品只标记、不判违规，页面标灰。
+#
+# 改条款表不要改这个文件就完事：新增版本请复制一份 core_systems.vN.yaml，
+# 在 core_systems.yaml 的版本索引里登记版本号与生效区间。
+version: "2026.12.01"
+
+basis:
+  title: 医疗质量安全核心制度要点（18 项全文）
+  doc_number: 国卫医发〔2018〕8号
+  issuer: 国家卫生健康委
+  corpus_id: core_systems_18
+  source_file: domain/corpus/records/core_systems_18_医疗质量安全核心制度要点18项全文.html
+
+# 院内上下文字段：触发条件（急诊豁免、会诊紧急度、手术分级、急危重标记等）
+# 来自院内系统而不是文书本身，因此单独登记来源；字段缺失时判定进拒判队列，
+# 并写明「因缺少 X 无法判定」。
+context_fields:
+  - field: emergency_surgery_flag
+    label: 急诊手术豁免标志
+    source: v_ip_visit.emergency_flag
+    values: ["true", "false"]
+  - field: consult_urgency
+    label: 会诊紧急度
+    source: v_ip_order.consult_urgency
+    values: ["urgent", "normal"]
+  - field: surgery_grade
+    label: 手术分级
+    source: v_ip_order.surgery_grade
+    values: ["1", "2", "3", "4"]
+  - field: critical_patient_flag
+    label: 急危重患者标志
+    source: v_ip_visit.critical_flag
+    values: ["true", "false"]
+  - field: night_or_emergency
+    label: 夜间或紧急情形标志
+    source: v_ip_visit.night_flag
+    values: ["true", "false"]
+  - field: staff_level
+    label: 医师级别
+    source: MDM GET /api/v1/staff
+    values: ["chief", "vice_chief", "attending", "resident"]
+
+# 制度节点：文书 / 医嘱类型到「制度节点」的归位目标。
+# time_field 是该节点事件时间的**规范语义**，三条取数适配层都映射到这同一语义，
+# 取数形态不同但可比。doc_type_aliases 是现场导出表里可能出现的同义类型名。
+nodes:
+  preop_discussion:
+    label: 术前讨论记录
+    time_field: doc_time
+    doc_type_aliases: ["术前讨论", "术前讨论记录"]
+  surgery_order:
+    label: 手术医嘱
+    time_field: order_time
+    doc_type_aliases: ["手术医嘱", "手术申请单"]
+  informed_consent:
+    label: 手术知情同意书
+    time_field: doc_time
+    doc_type_aliases: ["手术知情同意书", "知情同意书"]
+  surgery_record:
+    label: 手术记录
+    time_field: doc_time
+    doc_type_aliases: ["手术记录", "术后手术记录"]
+  consult_request:
+    label: 会诊申请
+    time_field: doc_time
+    doc_type_aliases: ["会诊申请单", "会诊请求单"]
+  consult_record:
+    label: 会诊记录
+    time_field: doc_time
+    doc_type_aliases: ["会诊记录", "会诊单"]
+  consult_opinion_treatment:
+    label: 会诊意见处置记录
+    time_field: doc_time
+    doc_type_aliases: ["会诊意见处置", "会诊意见处置记录"]
+  progress_note:
+    label: 病程记录
+    time_field: doc_time
+    doc_type_aliases: ["病程记录"]
+  ward_round:
+    label: 查房记录
+    time_field: doc_time
+    doc_type_aliases: ["查房记录", "日常病程记录"]
+  surgeon_ward_round:
+    label: 术者查房记录
+    time_field: doc_time
+    doc_type_aliases: ["术者查房记录", "术后病程记录"]
+  critical_value_report:
+    label: 危急值报告
+    time_field: report_time
+    doc_type_aliases: ["危急值报告", "危急值报告单"]
+  critical_value_check:
+    label: 危急值复读与核对记录
+    time_field: doc_time
+    doc_type_aliases: ["危急值核对单", "危急值复查记录", "危急值复读记录"]
+  critical_value_receive:
+    label: 危急值接收记录
+    time_field: receive_time
+    doc_type_aliases: ["危急值接收记录"]
+  critical_value_notify:
+    label: 危急值通知医师记录
+    time_field: doc_time
+    doc_type_aliases: ["危急值通知记录", "危急值传达记录"]
+  critical_value_handle:
+    label: 危急值处置记录
+    time_field: doc_time
+    doc_type_aliases: ["危急值处置记录"]
+  handover_record:
+    label: 交接班记录
+    time_field: doc_time
+    doc_type_aliases: ["交接班记录", "值班交接班记录"]
+  bedside_handover:
+    label: 床旁交班记录
+    time_field: doc_time
+    doc_type_aliases: ["床旁交班记录"]
+  rescue_event:
+    label: 抢救事件记录
+    time_field: event_time
+    doc_type_aliases: ["抢救事件", "抢救开始记录"]
+  rescue_record:
+    label: 抢救记录
+    time_field: doc_time
+    doc_type_aliases: ["抢救记录", "抢救记录单"]
+  death_time:
+    label: 死亡时间记录
+    time_field: event_time
+    doc_type_aliases: ["死亡记录", "死亡时间登记"]
+  death_case_discussion:
+    label: 死亡病例讨论记录
+    time_field: doc_time
+    doc_type_aliases: ["死亡病例讨论", "死亡病例讨论记录"]
+
+rules:
+  # —— 术前讨论制度（八）——
+  - rule_code: R1
+    title: 术前讨论完成后方可开具手术医嘱
+    clause: 八、术前讨论制度 · 第 3 条
+    clause_quote: "术前讨论完成后，方可开具手术医嘱，签署手术知情同意书。"
+    operator: inversion
+    applicable_depts: "*"
+    effective_from: "2018-11-01"
+    effective_to: "2026-12-14"
+    edges:
+      - left_node_kind: preop_discussion
+        relation: precedes
+        right_node_kind: surgery_order
+        left_time_field: doc_time
+        right_time_field: order_time
+        comparable_when:
+          anchor: distinct
+          same_semantic_group: false
+          require_minute_precision: true
+          note: "左侧取术前讨论的文书记录时刻、右侧取手术医嘱的开立时刻，分属两族；条款原文「术前讨论完成后，方可开具手术医嘱」已明确这两个时刻可比，故不要求同族。「完成后」是同一天内的先后，两侧都必须到分钟，否则只写了日期的记录分不出谁在前，不硬比。"
+    params:
+      exempt_when:
+        field: emergency_surgery_flag
+        equals: "true"
+        on_missing: not_exempt
+      note: "急诊手术（以紧急抢救生命为目的）不受「术前讨论完成后方可开具手术医嘱」的先后约束：急诊手术医嘱先开、术前讨论事后补记是抢救流程的常态，把它判成时序倒挂就是拿制度凑断点。豁免标志没取到时本条拒判——可能命中豁免，不能按「没豁免」蒙混过去。"
+
+  - rule_code: R2
+    title: 住院手术须有术前讨论（急诊抢救手术除外）
+    clause: 八、术前讨论制度 · 第 1 条
+    clause_quote: "除以紧急抢救生命为目的的急诊手术外，所有住院患者手术必须实施术前讨论，术者必须参加。"
+    operator: conditional
+    applicable_depts: "*"
+    effective_from: "2018-11-01"
+    effective_to: "2026-12-14"
+    edges:
+      - left_node_kind: surgery_record
+        relation: requires
+        right_node_kind: preop_discussion
+        left_time_field: doc_time
+        right_time_field: doc_time
+        comparable_when:
+          anchor: distinct
+          same_semantic_group: true
+          require_minute_precision: false
+          note: "两侧都是文书记录时刻，必须落在两份不同文书上；同族才可比，避免把手术记录的书写时刻当成术前讨论的时刻。"
+    params:
+      trigger_when:
+        any_of:
+          - branch_id: surgery_occurred
+            label: 本次住院实施了手术
+            event_node_kind: surgery_record
+      exempt_when:
+        field: emergency_surgery_flag
+        equals: "true"
+      transfer_sensitive: true
+      note: "豁免覆盖术前讨论的两个环节：急诊抢救手术可以不做术前讨论（R2 缺环），术前讨论与手术医嘱的先后（R1）也不判倒挂——急诊手术本就是医嘱先开、讨论补做。"
+
+  - rule_code: R3
+    title: 手术知情同意签署在术前讨论之后
+    clause: 八、术前讨论制度 · 第 3 条
+    clause_quote: "术前讨论完成后，方可开具手术医嘱，签署手术知情同意书。"
+    operator: inversion
+    applicable_depts: "*"
+    effective_from: "2018-11-01"
+    effective_to: "2026-12-14"
+    edges:
+      - left_node_kind: preop_discussion
+        relation: precedes
+        right_node_kind: informed_consent
+        left_time_field: doc_time
+        right_time_field: doc_time
+        comparable_when:
+          anchor: distinct
+          same_semantic_group: true
+          require_minute_precision: true
+          note: "两侧都是文书记录时刻（讨论记录与知情同意书的签署记录），必须落在两份不同文书上；「签署在讨论之后」要分同一天内的先后，两侧都到分钟。"
+    params: {}
+
+  # —— 会诊制度（三）——
+  - rule_code: R4
+    title: 急会诊请求发出后 10 分钟内到位
+    clause: 三、会诊制度 · 第 2 条
+    clause_quote: "按病情紧急程度，会诊分为急会诊和普通会诊。机构内急会诊应当在会诊请求发出后10分钟内到位，普通会诊应当在会诊发出后24小时内完成。"
+    operator: conditional
+    applicable_depts: "*"
+    effective_from: "2018-11-01"
+    effective_to: "2026-12-14"
+    edges:
+      - left_node_kind: consult_request
+        relation: within
+        right_node_kind: consult_record
+        left_time_field: doc_time
+        right_time_field: doc_time
+        comparable_when:
+          anchor: distinct
+          same_semantic_group: true
+          require_minute_precision: true
+          note: "急会诊 10 分钟是分钟级时限，两侧都必须精确到分钟；只有日期的会诊申请单不能拿来算 10 分钟。"
+    params:
+      max_minutes: 10
+      condition_group: consult_timing
+      transfer_sensitive: true
+      trigger_when:
+        any_of:
+          - branch_id: consult_urgent
+            label: 急会诊（10 分钟内到位）
+            field: consult_urgency
+            equals: "urgent"
+            max_minutes: 10
+            require_node_kinds: [consult_request]
+      note: "急会诊与普通会诊（R5）共用会诊紧急度这一个条件字段，归为同一条件组：紧急度没取到时整组只登记一条待人工判定记录，不按条款重复登记。"
+
+  - rule_code: R5
+    title: 普通会诊发出后 24 小时内完成
+    clause: 三、会诊制度 · 第 2 条
+    clause_quote: "普通会诊应当在会诊发出后24小时内完成。"
+    operator: conditional
+    applicable_depts: "*"
+    effective_from: "2018-11-01"
+    effective_to: "2026-12-14"
+    edges:
+      - left_node_kind: consult_request
+        relation: within
+        right_node_kind: consult_record
+        left_time_field: doc_time
+        right_time_field: doc_time
+        comparable_when:
+          anchor: distinct
+          same_semantic_group: true
+          require_minute_precision: true
+          note: "两侧都是文书记录时刻（会诊申请单与会诊记录）；24 小时窗口正好卡在一天的量级上，只写了日期的记录会让超期判定在边界上翻车，两侧都到分钟。"
+    params:
+      max_minutes: 1440
+      condition_group: consult_timing
+      transfer_sensitive: true
+      trigger_when:
+        any_of:
+          - branch_id: consult_normal
+            label: 普通会诊（24 小时内完成）
+            field: consult_urgency
+            equals: "normal"
+            max_minutes: 1440
+            require_node_kinds: [consult_request]
+
+  - rule_code: R6
+    title: 会诊意见的处置情况应当在病程中记录
+    clause: 三、会诊制度 · 第 4 条
+    clause_quote: "原则上，会诊请求人员应当陪同完成会诊，会诊情况应当在会诊单中记录。会诊意见的处置情况应当在病程中记录。"
+    operator: conditional
+    applicable_depts: "*"
+    effective_from: "2018-11-01"
+    effective_to: "2026-12-14"
+    edges:
+      - left_node_kind: consult_record
+        relation: requires
+        right_node_kind: consult_opinion_treatment
+        left_time_field: doc_time
+        right_time_field: doc_time
+        comparable_when:
+          anchor: distinct
+          same_semantic_group: true
+          require_minute_precision: false
+          note: "两侧都是文书记录时刻（会诊单与病程记录），必须落在两份不同文书上。"
+    params:
+      trigger_when:
+        any_of:
+          - branch_id: consult_recorded
+            label: 本次住院做了会诊
+            event_node_kind: consult_record
+      transfer_sensitive: true
+      note: "「原则上」为官方原文用语，产品按病程记录缺失判缺环，不因原则性表述放过。本条按事件触发：做了会诊才谈得上有没有把会诊意见记进病程。"
+
+  # —— 二、三级查房制度（二）——
+  - rule_code: R7
+    title: 查房频次（工作日每天至少 2 次 / 非工作日每天至少 1 次）
+    clause: 二、三级查房制度 · 第 4 条
+    clause_quote: "医疗机构应当严格明确查房周期。工作日每天至少查房2次，非工作日每天至少查房1次，三级医师中最高级别的医师每周至少查房2次，中间级别的医师每周至少查房3次。术者必须亲自在术前和术后24小时内查房。"
+    operator: frequency
+    applicable_depts: "*"
+    effective_from: "2018-11-01"
+    effective_to: "2026-12-14"
+    edges: []
+    params:
+      window: day
+      count_node_kind: ward_round
+      calendar_path: rules/calendar.yaml
+      thresholds:
+        workday: 2
+        non_workday: 1
+
+  - rule_code: R8
+    title: 级别医师每周查房次数（最高级别 ≥2 次 / 中间级别 ≥3 次）
+    clause: 二、三级查房制度 · 第 4 条
+    clause_quote: "三级医师中最高级别的医师每周至少查房2次，中间级别的医师每周至少查房3次。"
+    operator: frequency
+    applicable_depts: "*"
+    effective_from: "2018-11-01"
+    effective_to: "2026-12-14"
+    edges: []
+    params:
+      window: week
+      count_node_kind: ward_round
+      calendar_path: rules/calendar.yaml
+      staff_level_thresholds:
+        chief: 2
+        attending: 3
+      note: "官方未对副主任医师、住院医师给出每周查房次数阈值，产品不据此判定。"
+
+  - rule_code: R9
+    title: 术者必须亲自在术后 24 小时内查房
+    clause: 二、三级查房制度 · 第 4 条
+    clause_quote: "术者必须亲自在术前和术后24小时内查房。"
+    operator: deadline
+    applicable_depts: "*"
+    effective_from: "2018-11-01"
+    effective_to: "2026-12-14"
+    edges:
+      - left_node_kind: surgery_record
+        relation: within
+        right_node_kind: surgeon_ward_round
+        left_time_field: doc_time
+        right_time_field: doc_time
+        comparable_when:
+          anchor: distinct
+          same_semantic_group: true
+          require_minute_precision: true
+          note: "两侧都是文书记录时刻（手术记录与术后病程）；24 小时窗口正好卡在一天的量级上，只写了日期的记录会让超期判定在边界上翻车，两侧都到分钟。"
+    params:
+      max_minutes: 1440
+      window: post_op
+
+  # —— 危急值报告制度（十四）——
+  - rule_code: R10
+    title: 危急值报出前双人核对并签字
+    clause: 十四、危急值报告制度 · 第 3 条
+    clause_quote: "出现危急值时，出具检查、检验结果报告的部门报出前，应当双人核对并签字确认，夜间或紧急情况下可单人双次核对。"
+    operator: multisign
+    applicable_depts: "*"
+    effective_from: "2018-11-01"
+    effective_to: "2026-12-14"
+    edges: []
+    params:
+      source_node_kind: critical_value_report
+      roles: ["check_staff", "report_staff"]
+      role_labels:
+        check_staff: "核对人"
+        report_staff: "报告人"
+      role_aliases:
+        "核对": "check_staff"
+        "复核": "check_staff"
+        "报告": "report_staff"
+        "出具人": "report_staff"
+      sign_before:
+        node_kind: critical_value_report
+        time_field: report_time
+        label: "危急值报告发出时间"
+        require_sign_time: false
+      exempt_when:
+        field: night_or_emergency
+        equals: "true"
+      note: "夜间或紧急情况下可单人双次核对，豁免标志缺失时该子项拒判。条款要求「报出前」完成双人核对：取到签字时间时按此时序比对，取不到时本项不判并在说明里写明。双签核对的载体是**危急值报告单本身**——报告人与核对人签在同一张报告单上；另有一张独立的「危急值核对签字记录」的，签在那张单上同样算数（R11 的复读环节查的就是它）。"
+
+  - rule_code: R11
+    title: 危急值接收后须记录复读、通知医师并记录处置
+    clause: 十四、危急值报告制度 · 第 5 条
+    clause_quote: "临床科室任何接收到危急值信息的人员应当准确记录、复读、确认危急值结果，并立即通知相关医师。"
+    operator: missing
+    applicable_depts: "*"
+    effective_from: "2018-11-01"
+    effective_to: "2026-12-14"
+    edges:
+      - left_node_kind: critical_value_report
+        relation: requires
+        right_node_kind: critical_value_check
+        left_time_field: report_time
+        right_time_field: doc_time
+        comparable_when:
+          anchor: distinct
+          same_semantic_group: false
+          require_minute_precision: false
+          note: "左侧取报告出具时刻、右侧取复读记录的书写时刻，分属两族；复读必须是报告之后的另一份记录。"
+      - left_node_kind: critical_value_check
+        relation: requires
+        right_node_kind: critical_value_notify
+        left_time_field: doc_time
+        right_time_field: doc_time
+        comparable_when:
+          anchor: distinct
+          same_semantic_group: true
+          require_minute_precision: false
+          note: "两侧都是文书记录时刻（复读记录与通知记录），必须落在两份不同文书上。"
+      - left_node_kind: critical_value_check
+        relation: requires
+        right_node_kind: critical_value_handle
+        left_time_field: doc_time
+        right_time_field: doc_time
+        comparable_when:
+          anchor: distinct
+          same_semantic_group: true
+          require_minute_precision: false
+          note: "两侧都是文书记录时刻（复读记录与处置记录），必须落在两份不同文书上。"
+    params:
+      require_side_record: true
+      note: "本条判的是危急值的**临床侧闭环**：报告 → 复读 → 通知医师 → 处置记录。接收记录与通知记录在院内常是同一份护理记录，故链条自「复读」起算。接收侧一条记录都没有时（只有检验科出的报告单）判不了——分不清是科室没做还是这次报告不是本病区的，请人工核对，不判缺环。「通知医师」事件源未接入时整条链拒判，不拿别的环节的缺环去问责科室。"
+
+  # —— 值班和交接班制度（五）——
+  - rule_code: R12
+    title: 交接班内容专册记录并由交班人与接班人共同签字
+    clause: 五、值班和交接班制度 · 第 8 条
+    clause_quote: "交接班内容应当专册记录，并由交班人员和接班人员共同签字确认。"
+    operator: multisign
+    applicable_depts: "*"
+    effective_from: "2018-11-01"
+    effective_to: "2026-12-14"
+    edges: []
+    params:
+      source_node_kind: handover_record
+      roles: ["handover_staff", "receive_staff"]
+      role_labels:
+        handover_staff: "交班人"
+        receive_staff: "接班人"
+      role_aliases:
+        "交班": "handover_staff"
+        "交班医师": "handover_staff"
+        "接班": "receive_staff"
+        "接班医师": "receive_staff"
+
+  - rule_code: R13
+    title: 四级手术患者手术当日与急危重患者必须床旁交班
+    clause: 五、值班和交接班制度 · 第 6 条
+    clause_quote: "四级手术患者手术当日和急危重患者必须床旁交班。"
+    operator: conditional
+    applicable_depts: "*"
+    effective_from: "2018-11-01"
+    effective_to: "2026-12-14"
+    edges:
+      - left_node_kind: handover_record
+        relation: requires
+        right_node_kind: bedside_handover
+        left_time_field: doc_time
+        right_time_field: doc_time
+        comparable_when:
+          anchor: distinct
+          same_semantic_group: true
+          require_minute_precision: false
+          note: "两侧都是文书记录时刻（交接班记录与床旁交班记录），必须落在两份不同文书上。"
+    params:
+      trigger_when:
+        any_of:
+          - branch_id: surgery_grade_4
+            label: 四级手术患者手术当日
+            field: surgery_grade
+            equals: "4"
+            require_node_kinds: [surgery_record]
+          - branch_id: critical_patient
+            label: 急危重患者
+            field: critical_patient_flag
+            equals: "true"
+            require_node_kinds: [handover_record]
+      note: "两条分支指向同一条子链（交接班记录 → 床旁交班记录）：两个条件同时成立时只判一次，不产出两遍一样的结论。手术分级这一支由**手术记录**触发——病人做了手术才谈得上是不是四级手术，手术分级字段没取到时整条子链拒判并写明缺哪个字段；急危重那一支由交接班记录触发。"
+
+  # —— 急危重患者抢救制度（七）——
+  - rule_code: R14
+    title: 抢救完成后 6 小时内将抢救记录记入病历且时间到分钟
+    clause: 七、急危重患者抢救制度 · 第 4 条
+    clause_quote: "抢救完成后6小时内应当将抢救记录记入病历，记录时间应具体到分钟，主持抢救的人员应当审核并签字。"
+    operator: conditional
+    applicable_depts: "*"
+    effective_from: "2018-11-01"
+    effective_to: "2026-12-14"
+    edges:
+      - left_node_kind: rescue_event
+        relation: within
+        right_node_kind: rescue_record
+        left_time_field: event_time
+        right_time_field: doc_time
+        comparable_when:
+          anchor: distinct
+          same_semantic_group: false
+          require_minute_precision: true
+          note: "左侧取抢救实际发生时刻、右侧取抢救记录的写入时刻，分属两族；条款原文要求「记录时间应具体到分钟」，两侧都到分钟才可比。"
+    params:
+      max_minutes: 360
+      require_minute_precision: true
+      trigger_when:
+        any_of:
+          - branch_id: rescue_occurred
+            label: 本次住院发生了抢救
+            event_node_kind: rescue_event
+      note: "按事件触发：本次住院没有抢救事件就不谈抢救记录时限，条款本次不适用。"
+
+  # —— 死亡病例讨论制度（九）——
+  - rule_code: R15
+    title: 死亡病例讨论原则上在患者死亡 1 周内完成
+    clause: 九、死亡病例讨论制度 · 第 1 条
+    clause_quote: "死亡病例讨论原则上应当在患者死亡1周内完成。"
+    operator: deadline
+    applicable_depts: "*"
+    effective_from: "2018-11-01"
+    effective_to: "2026-12-14"
+    edges:
+      - left_node_kind: death_time
+        relation: within
+        right_node_kind: death_case_discussion
+        left_time_field: event_time
+        right_time_field: doc_time
+        comparable_when:
+          anchor: distinct
+          same_semantic_group: false
+          require_minute_precision: true
+          note: "左侧取死亡发生时刻、右侧取病例讨论记录的书写时刻，分属两族；1 周窗口卡在 7×24 小时的整倍数上，只写了日期的记录会让边界判定翻车，两侧都到分钟。"
+    params:
+      max_minutes: 10080
+      qualifier: "原则上"
+      note: "官方原文带「原则上」，产品在核查表与整改单上保留该限定词。"
+
+# 「判不了」清单：官方文件未给量化界的三条。它们不是硬规则，
+# 产品只标记、页面标灰，绝不据此判违规。
+undecidable:
+  - rule_code: R16
+    title: 首诊负责制的责任主体与量化界
+    clause: 一、首诊负责制度 · 第 3 条
+    clause_quote: "首诊医师应当作好医疗记录，保障医疗行为可追溯。"
+    reason: "官方文件只写「首诊医师应当作好医疗记录，保障医疗行为可追溯」，未给出可量化的判定界（首诊时长、交接次数等），无法构造确定性算子。"
+    product_behavior: "产品只核对首诊记录是否存在，不判「首诊负责不到位」；页面把该条款标灰并显示原文。"
+
+  - rule_code: R17
+    title: 「及时」记入病历的时限
+    clause: 五、值班和交接班制度 · 第 7 条
+    clause_quote: "值班期间所有的诊疗活动必须及时记入病历。"
+    reason: "「及时」在官方文件里没有量化标准，各院口径不一；用固定阈值会把院内合理差异判成违规。"
+    product_behavior: "产品只标记「及时」类条款并显示原文，不计时、不判违规。"
+
+  - rule_code: R18
+    title: 补记是否构成违规
+    clause: 全文无对应表述
+    clause_quote: ""
+    reason: "18 项要点全文未规定补记的违规性判定标准。"
+    product_behavior: "产品把补记事件单列成「补记标记」清单并送待人工判定队列，不产生违规断点。"

@@ -1,0 +1,15 @@
+# 开发与测试依赖（生产部署不需要）
+pytest>=8.0
+
+# 图算子对照测试用的依赖（仅在跑对照测试时需要，生产只装 networkx）
+#
+# 固定版本，不写范围：对照测试要保证与参考实现的字段语义（subset / edge_mask /
+# mapping / 批次向量）不随上游版本漂移——语义一变，对照测试就失去意义。
+# 实测组合：torch 2.14.1 + torch-geometric 2.8.1（macOS arm64 / CPython 3.10）。
+torch==2.14.1
+torch-geometric==2.8.1
+
+# 参考实现的 largest_connected_components.py 内部用 scipy.sparse.csgraph
+# 算连通分量，跑对照测试需要它（生产只装 networkx，算法一致、库不同）。
+# 实测组合：scipy 1.15.3（macOS arm64 / CPython 3.10）。
+scipy==1.15.3

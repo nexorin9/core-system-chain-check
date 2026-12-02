@@ -1,0 +1,119 @@
+/* ============================================================
+ * 核心制度执行链核查系统 · 设计令牌（浅色一套）
+ * 本文件由 design-system/default/tokens.json 渲染生成，请勿手改。
+ * 改色 / 改字号 / 改间距：请改 tokens.json，然后跑
+ *     python scripts/build_tokens.py
+ * 硬约束：uis/UI_BASELINE.md（令牌先行 / 一屏一个主角 / 七态齐备）
+ * ============================================================ */
+
+:root {
+  /* === color · 色板 · 主色 / 语义四色 / 中性色（颜色不单独承载含义，必须配图标与文字） === */
+  --color-primary: #1F6FEB;
+  --color-primary-hover: #1A5FCB;
+  --color-primary-active: #164FA8;
+  --color-primary-soft: #EAF1FD;
+  --color-on-primary: #FFFFFF;
+  --color-success: #067647;
+  --color-success-soft: #E7F5EE;
+  --color-on-success: #FFFFFF;
+  --color-danger: #B42318;
+  --color-danger-soft: #FCEBE9;
+  --color-on-danger: #FFFFFF;
+  --color-warning: #B54708;
+  --color-warning-soft: #FDF1E3;
+  --color-on-warning: #FFFFFF;
+  --color-info: #175CD3;
+  --color-info-soft: #EAF1FD;
+  --color-on-info: #FFFFFF;
+  --color-undecided: #5B6670;
+  --color-undecided-soft: #F1F4F6;
+  --color-on-undecided: #FFFFFF;
+  --color-bg-page: #F7F8FA;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-subtle: #F1F4F6;
+  --color-bg-inverse: #1A1F24;
+  --color-text: #1A1F24;
+  --color-text-secondary: #5B6670;
+  --color-text-placeholder: #98A2AC;
+  --color-text-inverse: #FFFFFF;
+  --color-border: #E3E7EA;
+  --color-border-strong: #CBD3D9;
+  --color-ring: #0B4BC4;
+  --color-chain-edge: #C6D0D8;
+  --color-chain-node: #FFFFFF;
+  --color-chain-missing: #B7C0C8;
+  --color-chart-grid: #EDF0F2;
+
+  /* === font · 字体族与字重（中文系统栈，不联网加载字体） === */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* === text · 字号阶梯与行高（界面基数 14，正文不小于 12） === */
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 26px;
+  --text-3xl: 32px;
+  --text-line-tight: 1.25;
+  --text-line-normal: 1.5;
+  --text-line-table: 1.35;
+  --text-line-number: 1.1;
+
+  /* === space · 间距栅格（4 为基数，8 为主格） === */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* === radius · 圆角三级（卡片 / 浮层 / 模态） === */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  /* === shadow · 阴影三级（禁止超过三级） === */
+  --shadow-1: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-2: 0 8px 24px rgba(16, 24, 40, 0.10);
+  --shadow-3: 0 16px 40px rgba(16, 24, 40, 0.16);
+
+  /* === dur · 动效时长四档 === */
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 240ms;
+  --dur-4: 320ms;
+
+  /* === ease · 缓动曲线 === */
+  --ease-in: cubic-bezier(.2, .8, .2, 1);
+  --ease-out: cubic-bezier(.4, 0, 1, 1);
+  --ease-inout: ease-in-out;
+
+  /* === size · 尺寸 · 表格行高 / 侧栏 / 控件 / 图标 === */
+  --size-row: 36px;
+  --size-row-compact: 32px;
+  --size-row-active: 44px;
+  --size-header: 40px;
+  --size-sidebar: 240px;
+  --size-content-max: 1280px;
+  --size-control-sm: 32px;
+  --size-control-md: 36px;
+  --size-control-lg: 44px;
+  --size-icon-sm: 14px;
+  --size-icon-md: 16px;
+  --size-icon-lg: 20px;
+  --size-topbar: 56px;
+  --size-drawer: 400px;
+
+  /* === layer · 层级 · 叠放次序（粘性表头 / 浮层） === */
+  --layer-sticky: 2;
+  --layer-overlay: 10;
+}

@@ -1,0 +1,46 @@
+{
+  "dataset": {
+    "住院": 300,
+    "事件": 15946,
+    "文书行": 16519,
+    "医嘱行": 4785,
+    "危急值行": 734,
+    "归不上位文书": 3000,
+    "归不上位医嘱": 4560,
+    "断点": 492,
+    "待人工判定": 4290
+  },
+  "total_seconds": 1.5341817500302568,
+  "avg_visit_ms": 5.056924572757755,
+  "p95_visit_ms": 5.17020805273205,
+  "max_visit_ms": 5.307917017489672,
+  "worst_case": {
+    "visit_no": "<SYNTH_VISIT_0010>",
+    "vertices": 120,
+    "edges": 287,
+    "judge_ms": 5.195208010263741,
+    "breakpoints": 0
+  },
+  "cluster_seconds": 0.002030791947618127,
+  "cluster_breakpoints": 500,
+  "cluster_items": 492,
+  "peak_python_mb": 10.132489204406738,
+  "peak_rss_mb": 111.34375,
+  "machine": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.10.20",
+    "summary": "macOS-26.5.1-arm64-arm-64bit / arm64 / Python 3.10.20"
+  },
+  "thresholds": {
+    "single_visit_ms": 200.0,
+    "cluster_seconds": 3.0,
+    "full_batch_seconds": 60.0
+  },
+  "passes": {
+    "single_visit": true,
+    "cluster": true,
+    "full_batch": true
+  }
+}

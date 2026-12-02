@@ -1,0 +1,50 @@
+[Unit]
+# 核心制度执行链核查系统 —— systemd 常驻单元
+#
+# 安装位置：/etc/systemd/system/csqc.service
+# 部署步骤见 docs/deploy.md
+Description=核心制度执行链核查系统（常驻服务与实时页面）
+Documentation=file:/opt/csqc/docs/deploy.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=csqc
+Group=csqc
+WorkingDirectory=/opt/csqc
+
+# 凭据只从环境变量文件读，代码与单元文件里都不写明文口令。
+EnvironmentFile=/etc/csqc/csqc.env
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+
+# 启动自检：配置 / 本地库 / 条款表 / 适配器 / 运行目录 / 端口逐项过一遍。
+# 任何一项不通过即以非零退出码结束，systemd 不会把服务拉起来——
+# 宁可「起不来并说清缺什么」，也不要「起来了但页面上永远没有断点」。
+ExecStartPre=/opt/csqc/venv/bin/python -m csqc.service --check --env-file /etc/csqc/csqc.env
+ExecStart=/opt/csqc/venv/bin/python -m csqc.service
+
+# 停机：发 SIGTERM，服务按「停轮询 → 断推送 → 等在途判定 → 落盘」收尾。
+# TimeoutStopSec 要大于服务自己的排空上限（默认 30 秒）。
+KillSignal=SIGTERM
+TimeoutStopSec=60
+
+# 起不来才重启；正常停机（systemctl stop）不自动拉起。
+Restart=on-failure
+RestartSec=10
+
+# 日志落盘（systemd ≥ 240 支持 append:；更早的版本改用
+# StandardOutput=journal，由 journalctl 收）。
+StandardOutput=append:/var/log/csqc/service.log
+StandardError=append:/var/log/csqc/service.err.log
+
+# 基础加固：服务只写自己的数据目录与日志目录。
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/csqc/data /opt/csqc/out /opt/csqc/logs /opt/csqc/inbox
+
+[Install]
+WantedBy=multi-user.target
